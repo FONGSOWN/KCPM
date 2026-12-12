@@ -1,0 +1,245 @@
+{% extends 'portal.html' %}
+{% block title %}Dashboard Bác sĩ | PetCare{% endblock %}
+
+{% block portal_content %}
+<div class="doctor-dashboard-wrap">
+  <!-- Welcome Banner -->
+  <div class="doctor-hero-banner">
+    <div class="doctor-hero-content">
+      <span class="eyebrow-light">CỔNG LÂM SÀNG BÁC SĨ THÚ Y</span>
+      <h1>Bác sĩ {{ current_user.full_name }}</h1>
+      <p class="hero-desc">{{ current_user.degree or 'Bác sĩ Thú y' }} · Chuyên khoa: {{ current_user.specialty or 'Nội - Ngoại khoa tổng quát' }}</p>
+    </div>
+  </div>
+
+  <!-- Metric Counters -->
+  <div class="stats-grid">
+    <div class="stat-block-modern card-blue">
+      <div class="stat-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <div class="stat-details">
+        <strong class="stat-number counter" data-target="{{ today_count }}">{{ today_count }}</strong>
+        <span class="stat-label">Ca khám hôm nay</span>
+      </div>
+    </div>
+
+    <div class="stat-block-modern card-orange">
+      <div class="stat-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="stat-details">
+        <strong class="stat-number counter" data-target="{{ pending_count }}">{{ pending_count }}</strong>
+        <span class="stat-label">Đang chờ / Đang khám</span>
+      </div>
+    </div>
+
+    <div class="stat-block-modern card-green">
+      <div class="stat-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <div class="stat-details">
+        <strong class="stat-number counter" data-target="{{ completed_count }}">{{ completed_count }}</strong>
+        <span class="stat-label">Ca đã hoàn thành</span>
+      </div>
+    </div>
+
+    <div class="stat-block-modern card-purple">
+      <div class="stat-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <div class="stat-details">
+        <strong class="stat-number counter" data-target="{{ total_assigned }}">{{ total_assigned }}</strong>
+        <span class="stat-label">Tổng ca phân công</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="doctor-main-grid">
+    <!-- Left Column: Appointment List -->
+    <div class="doctor-appointments-section">
+      <div class="section-card-header">
+        <div class="header-titles">
+          <h2>Danh sách Ca khám & Bệnh nhân</h2>
+          <p class="text-muted">Quản lý lịch khám, theo dõi tình trạng và cập nhật bệnh án thú cưng</p>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <form method="get" action="{{ url_for('doctor_dashboard') }}" class="filter-bar">
+        <div class="filter-group">
+          <label>Thời gian:</label>
+          <select name="date_filter" class="form-control-sm" onchange="this.form.submit()">
+            <option value="today" {% if date_filter == 'today' %}selected{% endif %}>Hôm nay ({{ today_date }})</option>
+            <option value="tomorrow" {% if date_filter == 'tomorrow' %}selected{% endif %}>Ngày mai</option>
+            <option value="week" {% if date_filter == 'week' %}selected{% endif %}>7 ngày tới</option>
+            <option value="all" {% if date_filter == 'all' %}selected{% endif %}>Tất cả các ca</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Trạng thái:</label>
+          <select name="status_filter" class="form-control-sm" onchange="this.form.submit()">
+            <option value="all" {% if status_filter == 'all' %}selected{% endif %}>Tất cả trạng thái</option>
+            {% for st in statuses %}
+              <option value="{{ st }}" {% if status_filter == st %}selected{% endif %}>{{ st }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="filter-group search-group">
+          <input type="text" name="q" value="{{ query_text }}" placeholder="Tìm tên chủ nuôi, thú cưng, SĐT..." class="form-control-sm">
+          <button type="submit" class="btn btn-sm btn-primary">Tìm</button>
+          {% if query_text or date_filter != 'today' or status_filter != 'all' %}
+            <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-sm btn-outline">Xóa lọc</a>
+          {% endif %}
+        </div>
+      </form>
+
+      <!-- Appointments Table -->
+      <div class="table-responsive">
+        <table class="data-table-modern">
+          <thead>
+            <tr>
+              <th>Giờ & Ngày</th>
+              <th>Thú cưng</th>
+              <th>Chủ nuôi</th>
+              <th>Dịch vụ</th>
+              <th>Trạng thái</th>
+              <th class="text-right">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for appt in appointments %}
+              <tr>
+                <td>
+                  <div class="time-badge">
+                    <strong>{{ appt.time_slot or 'Linh hoạt' }}</strong>
+                    <small>{{ appt.appointment_date }}</small>
+                  </div>
+                </td>
+                <td>
+                  <div class="pet-cell">
+                    <div class="pet-mini-avatar">
+                      {% if appt.pet_image %}
+                        <img src="{{ url_for('static', filename=appt.pet_image) }}" alt="{{ appt.pet_name }}">
+                      {% else %}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                      {% endif %}
+                    </div>
+                    <div>
+                      <strong>{{ appt.pet_name }}</strong>
+                      <small>{{ appt.species or 'Thú cưng' }}{% if appt.breed %} · {{ appt.breed }}{% endif %}</small>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <strong>{{ appt.full_name }}</strong>
+                  <small class="d-block text-muted">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:2px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    {{ appt.phone }}
+                  </small>
+                </td>
+                <td>
+                  <span class="service-pill">{{ appt.service }}</span>
+                  {% if appt.note %}
+                    <small class="d-block text-muted" title="{{ appt.note }}">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:2px"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                      {{ appt.note[:40] }}{% if appt.note|length > 40 %}...{% endif %}
+                    </small>
+                  {% endif %}
+                </td>
+                <td>
+                  <span class="status-badge status-{{ appt.status.lower().replace(' ', '-') }}">
+                    {{ appt.status }}
+                  </span>
+                </td>
+                <td class="text-right">
+                  <div class="action-buttons-inline">
+                    {% if appt.pet_id %}
+                      <a href="{{ url_for('doctor_pet_history', pet_id=appt.pet_id) }}" class="btn btn-outline-info btn-xs" title="Xem tiền sử bệnh án">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Bệnh sử
+                      </a>
+                    {% endif %}
+
+                    {% if appt.status in ('Đã xác nhận', 'Đang khám') %}
+                      <a href="{{ url_for('doctor_exam', appointment_id=appt.id) }}" class="btn btn-primary btn-xs">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2c0 1.1.9 2 2 2h5v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>Khám bệnh
+                      </a>
+                    {% elif appt.status == 'Đã hoàn thành' %}
+                      <a href="{{ url_for('medical_record_detail', appointment_id=appt.id) }}" class="btn btn-outline-success btn-xs">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Bệnh án
+                      </a>
+                      <a href="{{ url_for('doctor_exam', appointment_id=appt.id) }}" class="btn btn-outline-secondary btn-xs" title="Chỉnh sửa bệnh án">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Sửa
+                      </a>
+                    {% else %}
+                      <span class="text-muted text-xs">{{ appt.status }}</span>
+                    {% endif %}
+                  </div>
+                </td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="6" class="text-center py-5">
+                  <div class="empty-state">
+                    <div class="empty-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
+                    <h3>Không có ca khám nào phù hợp</h3>
+                    <p class="text-muted">Không tìm thấy ca khám nào theo điều kiện lọc hiện tại của bác sĩ.</p>
+                    <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-outline btn-sm">Xem tất cả ca khám hôm nay</a>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Right Column: Doctor Schedules & Quick Info -->
+    <div class="doctor-side-widget">
+      <div class="widget-card">
+        <div class="widget-header">
+          <h3>
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Lịch trực 7 ngày tới
+            </h3>
+          <a href="{{ url_for('doctor_schedules') }}" class="small-link">Xem tất cả</a>
+        </div>
+        <ul class="schedule-timeline">
+          {% for sched in schedules %}
+            <li class="timeline-item {% if sched.schedule_date == today_date %}today-item{% endif %}">
+              <div class="timeline-date">
+                <strong>{{ sched.schedule_date }}</strong>
+                {% if sched.schedule_date == today_date %}<span class="badge-today">Hôm nay</span>{% endif %}
+              </div>
+              <div class="timeline-shift">
+                <span class="shift-badge shift-{{ sched.shift.lower().replace(' ', '-') }}">{{ sched.shift }}</span>
+              </div>
+            </li>
+          {% else %}
+            <li class="text-muted py-2">Chưa có lịch trực trong tuần tới.</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="widget-card card-tips">
+        <div class="widget-header">
+          <h3>
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Hướng dẫn khám lâm sàng
+            </h3>
+        </div>
+        <ul class="tips-list">
+          <li>Kiểm tra và lưu các chỉ số sinh tồn (thân nhiệt, nhịp tim, cân nặng).</li>
+          <li>Xem lại <strong>Bệnh sử</strong> của thú cưng trước khi kê đơn.</li>
+          <li>Đính kèm ảnh kết quả xét nghiệm, siêu âm nếu có.</li>
+          <li>Ghi rõ hướng dẫn dùng thuốc và lịch tái khám để hệ thống tự động thông báo cho chủ nuôi.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

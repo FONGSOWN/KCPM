@@ -1,0 +1,90 @@
+{% extends 'site.html' %}
+{% block title %}Liên hệ & Chỉ đường | PetCare{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container text-center">
+    <span class="eyebrow">KẾT NỐI VỚI CHÚNG TÔI</span>
+    <h1>Liên hệ Bệnh viện Thú y PetCare</h1>
+    <p class="hero-lead">Chúng tôi luôn sẵn sàng lắng nghe, giải đáp mọi thắc mắc và tiếp nhận các ca cấp cứu 24/7.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-layout-grid">
+      <!-- Contact Information Cards -->
+      <div class="contact-info-col">
+        <div class="contact-card-modern">
+          <div class="contact-icon-box">📍</div>
+          <div class="contact-details">
+            <h3>Địa chỉ Trụ sở chính</h3>
+            <p>123 Đường Hoa Sen, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh</p>
+            <small class="text-muted">Có bãi đỗ xe ô tô và khu vực chờ rộng rãi cho thú cưng</small>
+          </div>
+        </div>
+
+        <div class="contact-card-modern">
+          <div class="contact-icon-box emergency-box">📞</div>
+          <div class="contact-details">
+            <h3>Đường dây nóng Cấp cứu</h3>
+            <p><a href="tel:0900123456" class="phone-link">0900 123 456</a> (Trực cấp cứu 24/24)</p>
+            <p>Tư vấn đặt lịch: <strong>(028) 3822 9999</strong></p>
+          </div>
+        </div>
+
+        <div class="contact-card-modern">
+          <div class="contact-icon-box">✉️</div>
+          <div class="contact-details">
+            <h3>Hòm thư điện tử</h3>
+            <p>hotro@petcare.vn</p>
+            <p>khieunai@petcare.vn</p>
+          </div>
+        </div>
+
+        <div class="contact-card-modern">
+          <div class="contact-icon-box">🕐</div>
+          <div class="contact-details">
+            <h3>Thời gian làm việc</h3>
+            <p><strong>Khám thường:</strong> 08:00 – 20:00 (Từ Thứ Hai đến Chủ Nhật)</p>
+            <p><strong>Cấp cứu & Lưu trú:</strong> Hoạt động 24/7 không nghỉ lễ Tết</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Message Form -->
+      <div class="contact-form-col">
+        <div class="form-card-modern">
+          <h2>Gửi tin nhắn hoặc Yêu cầu tư vấn</h2>
+          <p class="text-muted mb-4">Điền thông tin bên dưới, nhân viên chăm sóc khách hàng của PetCare sẽ phản hồi trong vòng 30 phút.</p>
+
+          <form method="post" action="{{ url_for('contact') }}" class="stack-form modern-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <div class="form-group">
+              <label>Họ và tên của bạn <span class="req-star">*</span></label>
+              <input type="text" name="full_name" class="form-control" placeholder="Nhập họ và tên" required>
+            </div>
+
+            <div class="form-group">
+              <label>Địa chỉ Email <span class="req-star">*</span></label>
+              <input type="email" name="email" class="form-control" placeholder="vidu@email.com" required>
+            </div>
+
+            <div class="form-group">
+              <label>Nội dung câu hỏi hoặc yêu cầu tư vấn <span class="req-star">*</span></label>
+              <textarea name="message" rows="5" class="form-control" placeholder="Mô tả chi tiết câu hỏi của bạn về dịch vụ, triệu chứng của thú cưng..." required></textarea>
+            </div>
+
+            <div class="form-actions mt-4">
+              <button type="submit" class="btn btn-primary btn-block btn-lg">
+                ✉️ Gửi tin nhắn ngay
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

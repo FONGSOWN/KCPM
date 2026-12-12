@@ -1,0 +1,145 @@
+{% extends 'site.html' %}
+{% block title %}{{ doctor.full_name }} — {{ doctor.degree or 'Bác sĩ Thú y' }} | PetCare{% endblock %}
+
+{% block content %}
+<!-- Doctor Profile Hero -->
+<section class="doctor-detail-hero">
+  <div class="container">
+    <div class="doctor-detail-grid">
+      <!-- Doctor Portrait -->
+      <div class="doctor-portrait-wrap">
+        <div class="portrait-card">
+          {% if doctor.avatar %}
+            <img src="{{ url_for('static', filename=doctor.avatar) }}" alt="{{ doctor.full_name }}" class="doctor-full-img">
+          {% else %}
+            <img src="{{ url_for('static', filename='images/default-doctor.svg') }}" alt="{{ doctor.full_name }}" class="doctor-full-img">
+          {% endif %}
+          <div class="doctor-experience-tag">
+            <strong>{{ doctor.experience_years or 5 }}+ Năm</strong>
+            <span>Kinh nghiệm y khoa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Doctor Information -->
+      <div class="doctor-bio-content">
+        <span class="eyebrow">{{ doctor.degree or 'Bác sĩ Chuyên khoa' }}</span>
+        <h1 class="doctor-name-title">{{ doctor.full_name }}</h1>
+        <p class="doctor-specialty-lead">🩺 {{ doctor.specialty or 'Bác sĩ Thú y Tổng quát & Điều trị' }}</p>
+
+        <div class="doctor-highlights-row">
+          <div class="highlight-item">
+            <span class="highlight-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </span>
+            <div>
+              <strong>Bằng cấp chuyên môn</strong>
+              <p>{{ doctor.degree or 'Bác sĩ Thú y Chính quy' }}</p>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <div>
+              <strong>Tư vấn y tế</strong>
+              <p>{{ doctor.phone or '0900 123 456' }}</p>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            <div>
+              <strong>Đánh giá dịch vụ</strong>
+              <p>4.9 / 5.0 (Hơn 500 lượt khám)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="doctor-bio-narrative">
+          <h3>Tiểu sử & Quá trình công tác</h3>
+          <p>{{ doctor.bio or 'Bác sĩ được đào tạo bài bản, có nhiều năm kinh nghiệm lâm sàng trong chẩn đoán, phẫu thuật và chăm sóc sức khỏe toàn diện cho thú cưng.' }}</p>
+        </div>
+
+        <div class="doctor-cta-actions">
+          <a href="{{ url_for('book_appointment') }}?doctor_id={{ doctor.id }}" class="btn btn-primary btn-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Đặt lịch khám với {{ doctor.full_name }}
+          </a>
+          <a href="{{ url_for('contact') }}" class="btn btn-outline btn-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Gửi câu hỏi tư vấn
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Doctor Schedule Section -->
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">LỊCH LÀM VIỆC DỰ KIẾN</span>
+      <h2>Lịch trực trong tuần tới</h2>
+      <p>Chọn ngày trực để đặt lịch khám nhanh chóng và thuận tiện nhất.</p>
+    </div>
+
+    <div class="schedule-cards-grid">
+      {% for sched in schedules %}
+        <div class="schedule-day-card">
+          <div class="sched-date">{{ sched.schedule_date }}</div>
+          <div class="sched-shift shift-{{ sched.shift.lower().replace(' ', '-') }}">
+            Ca: <strong>{{ sched.shift }}</strong>
+          </div>
+          <div class="sched-hours">
+            {% if sched.shift == 'Sáng' %}08:00 – 11:30
+            {% elif sched.shift == 'Chiều' %}13:30 – 17:00
+            {% else %}08:00 – 17:00{% endif %}
+          </div>
+          <a href="{{ url_for('book_appointment') }}?doctor_id={{ doctor.id }}&date={{ sched.schedule_date }}" class="btn btn-outline-primary btn-xs mt-2">
+            Đặt ca này →
+          </a>
+        </div>
+      {% else %}
+        <div class="col-12 text-center py-4">
+          <p class="text-muted">Bác sĩ luôn sẵn sàng tiếp nhận theo lịch hẹn linh hoạt. Vui lòng bấm "Đặt lịch khám" để kiểm tra khung giờ trống.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Other Doctors -->
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">ĐỒNG NGHIỆP CÙNG KHOA</span>
+      <h2>Các bác sĩ khác tại PetCare</h2>
+    </div>
+
+    <div class="doctor-grid">
+      {% for other in other_doctors %}
+        <article class="doctor-card">
+          <div class="doctor-photo-frame">
+            {% if other.avatar %}
+              <img src="{{ url_for('static', filename=other.avatar) }}" alt="{{ other.full_name }}" loading="lazy">
+            {% else %}
+              <img src="{{ url_for('static', filename='images/default-doctor.svg') }}" alt="{{ other.full_name }}" loading="lazy">
+            {% endif %}
+          </div>
+          <div class="doctor-info">
+            <span class="doctor-degree-tag">{{ other.degree or 'Bác sĩ Thú y' }}</span>
+            <h3>{{ other.full_name }}</h3>
+            <p class="doctor-specialty">{{ other.specialty }}</p>
+            <div class="doctor-card-actions">
+              <a href="{{ url_for('doctor_detail', doctor_id=other.id) }}" class="btn btn-outline btn-sm">Xem hồ sơ</a>
+              <a href="{{ url_for('book_appointment') }}?doctor_id={{ other.id }}" class="btn btn-primary btn-sm">Đặt lịch</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
