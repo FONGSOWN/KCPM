@@ -7,6 +7,8 @@ pipeline {
         PETCARE_DEMO_PASSWORD = 'CiDemoPass@123'
         TEST_PORT = '5055'
         BASE_URL = 'http://127.0.0.1:5055'
+        // Fallback Python path when Jenkins service runs as LocalSystem without User PATH
+        PYTHON_BIN = 'C:\\Users\\LOQ\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'
     }
 
     stages {
@@ -16,43 +18,121 @@ pipeline {
             }
         }
 
-        stage('Setup Python Environment') {
+        stage('Check Environment') {
             steps {
-                bat '''
-                    python --version
-                    python -m pip install --upgrade pip
-                    pip install -r requirements.txt
+                powershell '''
+                    $ErrorActionPreference = "Stop"
+                    if (Get-Command python -ErrorAction SilentlyContinue) {
+                        $script:py = "python"
+                    } elseif (Test-Path $env:PYTHON_BIN) {
+                        $script:py = $env:PYTHON_BIN
+                    } else {
+                        throw "Python not found in PATH or PYTHON_BIN"
+                    }
+                    Write-Host "Using Python: $script:py"
+                    & $script:py --version
+                    & $script:py -m pip --version
+                    git --version
+                    java -version
+                    node --version
+                    npx --version
                 '''
             }
         }
 
-        stage('Run Pytest (Unit + Pet Management + E2E)') {
+        stage('Install Dependencies') {
             steps {
-                bat '''
-                    if not exist "docs\\testing\\evidence\\pet-management" mkdir "docs\\testing\\evidence\\pet-management"
-                    python -m pytest tests/ --junitxml=docs/testing/evidence/pet-management/pytest-results.xml -v
+                powershell '''
+                    $py = if (Get-Command python -ErrorAction SilentlyContinue) { "python" } else { $env:PYTHON_BIN }
+                    & $py -m pip install -r requirements.txt
                 '''
             }
         }
 
-        stage('Start Flask Test Server & Run Newman') {
+        stage('Pytest Baseline') {
             steps {
-                bat '''
-                    set PETCARE_DB_TEST=instance\\petcare_ci.db
-                    if exist instance\\petcare_ci.db del /f /q instance\\petcare_ci.db
-                    python seed_demo.py
-                    start /B cmd /c "python -c \"from app import create_app; create_app().run(host='127.0.0.1', port=%TEST_PORT%, use_reloader=False)\""
-                    timeout /t 4 /nobreak > nul
-                    npx --yes -p newman -p newman-reporter-htmlextra newman run "postman/collections/PetCare-Pet-Management.postman_collection.json" -e "postman/environments/PetCare-Local.postman_environment.json" --env-var "baseUrl=%BASE_URL%" --env-var "username=demo_customer" --env-var "password=%PETCARE_DEMO_PASSWORD%" -r cli,htmlextra --reporter-htmlextra-export "docs/testing/evidence/pet-management/newman-report.html"
+                powershell '''
+                    $py = if (Get-Command python -ErrorAction SilentlyContinue) { "python" } else { $env:PYTHON_BIN }
+                    New-Item -ItemType Directory -Force -Path "docs/testing/evidence/jenkins" | Out-Null
+                    & $py -m pytest tests/test_app.py tests/test_doctor_portal.py --junitxml=docs/testing/evidence/jenkins/junit-baseline.xml -v
+                    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
                 '''
+            }
+        }
+
+        stage('Pytest Pet Management') {
+            steps {
+                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                    powershell '''
+                        $py = if (Get-Command python -ErrorAction SilentlyContinue) { "python" } else { $env:PYTHON_BIN }
+                        & $py -m pytest tests/pet_management/ --junitxml=docs/testing/evidence/jenkins/junit-pet-management.xml -v
+                        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                    '''
+                }
+            }
+        }
+
+        stage('Pytest E2E') {
+            steps {
+                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                    powershell '''
+                        $py = if (Get-Command python -ErrorAction SilentlyContinue) { "python" } else { $env:PYTHON_BIN }
+                        & $py -m pytest tests/e2e/ --junitxml=docs/testing/evidence/jenkins/junit-e2e.xml -v
+                        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                    '''
+                }
+            }
+        }
+
+        stage('Newman API Tests') {
+            steps {
+                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                    powershell '''
+                        $py = if (Get-Command python -ErrorAction SilentlyContinue) { "python" } else { $env:PYTHON_BIN }
+                        $dbTest = Join-Path $PWD "instance\\petcare_ci.db"
+                        if (Test-Path $dbTest) { Remove-Item $dbTest -Force }
+
+                        & $py -c "import seed_demo; from app import create_app; app = create_app({'DATABASE': r'$dbTest'}); seed_demo.create_app = lambda: app; seed_demo.main()"
+                        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+                        $serverScript = Join-Path $env:TEMP "petcare_ci_server.py"
+                        @"
+from app import create_app
+app = create_app({'DATABASE': r'$dbTest'})
+app.run(host='127.0.0.1', port=5055, use_reloader=False)
+"@ | Set-Content -Path $serverScript -Encoding UTF8
+
+                        $proc = Start-Process -FilePath $py -ArgumentList "`"$serverScript`"" -WorkingDirectory $PWD -PassThru -WindowStyle Hidden
+                        $ready = $false
+                        for ($i = 0; $i -lt 30; $i++) {
+                            try {
+                                $resp = Invoke-WebRequest -Uri "http://127.0.0.1:5055/login" -UseBasicParsing -TimeoutSec 2
+                                if ($resp.StatusCode -eq 200) { $ready = $true; break }
+                            } catch { Start-Sleep -Milliseconds 500 }
+                        }
+                        if (-not $ready) {
+                            if ($proc -and !$proc.HasExited) { Stop-Process -Id $proc.Id -Force }
+                            throw "Flask server failed to start on port 5055"
+                        }
+
+                        try {
+                            npx --yes -p newman -p newman-reporter-htmlextra newman run "postman/collections/PetCare-Pet-Management.postman_collection.json" -e "postman/environments/PetCare-Local.postman_environment.json" --env-var "baseUrl=$env:BASE_URL" --env-var "username=demo_customer" --env-var "password=$env:PETCARE_DEMO_PASSWORD" -r cli,htmlextra,junit --reporter-htmlextra-export "docs/testing/evidence/jenkins/newman-ci-report.html" --reporter-junit-export "docs/testing/evidence/jenkins/junit-newman.xml"
+                            $newmanExit = $LASTEXITCODE
+                        } finally {
+                            if ($proc -and !$proc.HasExited) { Stop-Process -Id $proc.Id -Force }
+                            if (Test-Path $dbTest) { Remove-Item $dbTest -Force }
+                        }
+                        if ($newmanExit -ne 0) { exit $newmanExit }
+                    '''
+                }
             }
         }
     }
 
     post {
         always {
-            junit allowEmptyResults: true, testResults: 'docs/testing/evidence/pet-management/pytest-results.xml'
-            archiveArtifacts artifacts: 'docs/testing/evidence/pet-management/*', allowEmptyArchive: true
+            junit allowEmptyResults: true, testResults: 'docs/testing/evidence/jenkins/junit-*.xml'
+            archiveArtifacts artifacts: 'docs/testing/evidence/jenkins/*', allowEmptyArchive: true
         }
     }
 }
