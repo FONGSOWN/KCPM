@@ -2,7 +2,8 @@
 
 > **Dự án:** PetCare – Hệ thống quản lý trung tâm thú y  
 > **Repository:** `https://github.com/FONGSOWN/KCPM` (Branch: `main`)  
-> **Ngày hoàn thành:** 26/12/2026
+> **Ngày hoàn thành:** 26/12/2026  
+> **Báo cáo đóng góp cá nhân:** [`docs/testing/my-contribution.md`](../my-contribution.md)
 
 ---
 
@@ -14,19 +15,27 @@ Kiểm chứng toàn diện chức năng và phi chức năng của **Luồng 2 
 - **Routes liên quan:** `/login`, `/dat-lich`.
 - **Yêu cầu SRS:** FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-04, FR-05, NFR-01, NFR-02, NFR-03, NFR-04.
 
-## 3. Môi trường và công cụ
-- **Hệ điều hành & Runtime:** Windows 11, Python 3.13.7, Flask 3.1.3, SQLite 3, Node.js v22.20.0.
-- **Công cụ kiểm thử:** `pytest 8.4.2`, Postman Collection v2.1 + Newman + `newman-reporter-htmlextra`.
-- **CI/CD:** Jenkinsfile (`jenkins/Jenkinsfile`) — chưa thực thi trực tiếp do máy hiện tại chưa cài Jenkins Server.
+## 3. Công cụ sử dụng
+- **Runtime & Backend:** Windows 11, Python 3.13.7, Flask 3.1.3, SQLite 3, Node.js v22.20.0.
+- **Automated Testing:** `pytest 8.4.2`, Postman Collection v2.1 + Newman + `newman-reporter-htmlextra`.
+- **CI/CD:** Jenkins `2.580.3 LTS` (`http://localhost:8080`), Java `21.0.8`, Pipeline Job `KCPM-Pet-Management` (`jenkins/Jenkinsfile`, `jenkins/run_newman_ci.py`).
 
-## 4. Phương pháp kiểm thử
-- **Black-box:** Equivalence Partitioning (đầy đủ trường / tối thiểu trường), Boundary Value Analysis (`name > 100 ký tự`, `weight = -5`, file `> 5 MB`), Negative Testing.
+## 4. Các loại kiểm thử đã thực hiện
+- **Black-box Testing:** Equivalence Partitioning (đầy đủ trường / tối thiểu trường), Boundary Value Analysis (`name > 100 ký tự`, `weight = -5`, file `> 5 MB`), Negative Testing.
 - **Security & Access Control:** Authentication (anonymous redirect 302), RBAC (`DOCTOR` bị 403), IDOR (`pet_or_404` trả 404 với pet của customer khác), CSRF token sai (400), Upload file `.exe` bị chặn.
 - **API / HTTP Testing:** Chạy Postman Collection qua Newman trên server Flask thực tế (`127.0.0.1:5055`).
 - **End-to-End Testing:** Kịch bản liên hoàn Đăng nhập → Xem → Thêm → Sửa → Tiêm phòng → Đặt lịch → Xóa.
 
-## 5. Danh sách Test Case & Kết quả thực tế (25 Test Cases)
+## 5. Kết quả thực thi (25 Test Cases & Các bộ kiểm thử)
 
+### 5.1 Thống kê tổng hợp
+- **Bộ 25 Test Case Luồng 2:** **23 PASS (92%)**, **2 FAIL (8% — `TC-PET-09`, `TC-E2E-01`)**, **0 NOT RUN**, **0 BLOCKED**.
+- **Pytest Baseline (31 tests nền tảng):** **31/31 PASSED**.
+- **Pytest Luồng 2 (`test_pet_management.py`):** **17 PASSED, 1 FAILED** (`TC-PET-09`).
+- **Pytest E2E (`test_pet_management_e2e.py`):** **0 PASSED, 1 FAILED** (`TC-E2E-01`).
+- **Newman (Postman Collection):** **22/22 requests, 47/47 assertions PASSED** (cả local và trên Jenkins Build #2).
+
+### 5.2 Chi tiết 25 Test Case
 | ID | Tên Test Case | Công cụ | Trạng thái | Kết quả thực tế |
 |---|---|---|---|---|
 | TC-PET-01 | Truy cập `/pets` khi chưa đăng nhập | Pytest & Newman | **PASS** | `302 Found` redirect về `/login` |
@@ -55,54 +64,32 @@ Kiểm chứng toàn diện chức năng và phi chức năng của **Luồng 2 
 | TC-PET-24 | POST `/pets/<id>/delete` hợp lệ | Pytest & Newman | **PASS** | `302 Found`, xóa pet & cascade `vaccinations` |
 | TC-E2E-01 | E2E Lifecycle + Đặt lịch + Xóa pet | Pytest E2E | **FAIL** | **BUG-PET-02:** Bước 1–7 PASS; Bước 8 xóa pet đã đặt lịch bị `500 IntegrityError` |
 
-## 6. Thống kê PASS / FAIL / NOT RUN / BLOCKED
-
-- **Tổng số Test Case thiết kế (Luồng 2):** 25
-  - **PASS:** 23 (92%)
-  - **FAIL:** 2 (8% — `TC-PET-09`, `TC-E2E-01`)
-  - **NOT RUN:** 0
-  - **BLOCKED:** 0 (ở mức Test Case); riêng **Jenkins Pipeline** ở trạng thái **BLOCKED / NOT RUN** do chưa cài đặt Jenkins trên máy.
-- **Baseline Pytest hệ thống (31 tests cũ):** 31/31 PASSED.
-- **Newman (Postman Collection):** 22/22 requests, 47/47 assertions PASSED.
-
-## 7. Các lỗi đã phát hiện
+## 6. Các lỗi đã phát hiện
 1. **`BUG-PET-01` (Trung bình):** Không validate `weight > 0` khi tạo/sửa thú cưng (`app.py:pet_form`).
 2. **`BUG-PET-02` (Cao):** Xóa thú cưng đã có lịch hẹn trong `appointments` gây lỗi `500 sqlite3.IntegrityError: FOREIGN KEY constraint failed` (`app.py:700`).
 3. **`SRS-GAP-01` (Trung bình):** SRS FR-15 cho phép bác sĩ ghi nhận tiêm phòng, nhưng `app.py:705` chỉ cho phép `CUSTOMER`.
 
-## 8. Minh chứng và đường dẫn tương ứng
-- [`docs/testing/evidence/pet-management/newman-report.html`](../evidence/pet-management/newman-report.html)
-- [`docs/testing/evidence/pet-management/newman-report.json`](../evidence/pet-management/newman-report.json)
-- [`docs/testing/evidence/pet-management/newman_cli_log.txt`](../evidence/pet-management/newman_cli_log.txt)
-- [`docs/testing/evidence/pet-management/pytest_pet_e2e_log.txt`](../evidence/pet-management/pytest_pet_e2e_log.txt)
-- [`docs/testing/evidence/pet-management/pytest_e2e_log.txt`](../evidence/pet-management/pytest_e2e_log.txt)
+## 7. Minh chứng thực tế
+- **Luồng 2 (`docs/testing/evidence/pet-management/`):**
+  - Logs & Reports: `newman-report.html`, `newman-report.json`, `newman_cli_log.txt`, `pytest_pet_e2e_log.txt`, `pytest_e2e_log.txt`.
+  - Ảnh chụp: `01-srs-review.png`, `02-test-cases.png`, `03-traceability-matrix.png`, `04-postman-collection.png`, `05-postman-environment.png`, `06-postman-execution.png`, `07-pytest-results.png`, `08-e2e-results.png`, `09-bug-reports.png`, `10-newman-results.png`.
+- **Jenkins (`docs/testing/evidence/jenkins/`):**
+  - Logs & JUnit XML: `jenkins-console-output.txt`, `junit-baseline.xml`, `junit-pet-management.xml`, `junit-e2e.xml`, `junit-newman.xml`, `newman-ci-report.html`.
+  - Ảnh chụp: `jenkins-dashboard.png`, `jenkins-build-history.png`, `jenkins-stage-view.png`, `jenkins-build-result.png`, `jenkins-console-output.png`, `newman-result.png`.
 
-## 9. Kết quả Postman / Newman
-- Đã hoàn thiện Collection YAML + export JSON v2.1 (`PetCare-Pet-Management.postman_collection.json`) và Environment (`PetCare-Local.postman_environment.json`).
-- Chạy thành công **22/22 requests**, **47/47 assertions PASSED** trong 2.1 giây trên Flask server `127.0.0.1:5055`.
+## 8. Kết quả Jenkins Pipeline (`KCPM-Pet-Management`)
+- **Build #2:** `Finished: UNSTABLE` (Duration: ~2m24s, commit `1abd490`).
+  - `Declarative: Checkout SCM`: **SUCCESS**
+  - `Check Environment`: **SUCCESS**
+  - `Install Dependencies`: **SUCCESS**
+  - `Pytest Baseline`: **SUCCESS** (31/31 PASSED)
+  - `Pytest Pet Management`: **UNSTABLE** (17 PASSED, 1 FAILED — `BUG-PET-01`)
+  - `Pytest E2E`: **UNSTABLE** (0 PASSED, 1 FAILED — `BUG-PET-02`)
+  - `Newman API Tests`: **SUCCESS** (22/22 requests, 47/47 assertions PASSED)
+  - `Declarative: Post Actions`: **SUCCESS** (JUnit & artifacts archived)
 
-## 10. Kết quả E2E
-- Thực thi `tests/e2e/test_pet_management_e2e.py`: Các bước 1–7 (Đăng nhập → Xem → Thêm → Sửa → Tiêm phòng → Đặt lịch gắn `pet_id`) hoạt động chính xác; bước 8 (Xóa thú cưng đã có lịch hẹn) phát hiện lỗi `BUG-PET-02` (`500 IntegrityError`).
-
-## 11. Kết quả Jenkins
-- **Trạng thái:** `NOT RUN / BLOCKED` (máy Windows hiện tại chưa cài đặt dịch vụ Jenkins).
-- Đã hoàn thiện `jenkins/Jenkinsfile` và `jenkins/README.md` để sẵn sàng chạy ngay khi cài Jenkins.
-
-## 12. Hạn chế công nghệ
+## 9. Hạn chế công nghệ
 Xem chi tiết tại [`technology-limitations.md`](technology-limitations.md) và [`postman-extensions.md`](postman-extensions.md).
 
-## 13. Kết luận và hướng phát triển
-Luồng 2 (Pet Management) đã được kiểm chứng đầy đủ bằng cả Pytest và Postman/Newman. Các chức năng CRUD cơ bản, CSRF, RBAC và IDOR hoạt động tốt; tuy nhiên cần khắc phục `BUG-PET-02` (ràng buộc khóa ngoại khi xóa pet có lịch hẹn), `BUG-PET-01` (validate cân nặng âm) và thống nhất phân quyền tiêm phòng FR-15 trước khi nghiệm thu cuối cùng.
-
----
-
-## Checklist tự kiểm tra yêu cầu giảng viên (Mục 17F)
-
-- [x] Rà soát SRS & lập RTM (`SRS-review.md`, `traceability-matrix.md`)
-- [x] Thiết kế đầy đủ Test Case (Positive, Negative, BVA, EP, Upload, RBAC, IDOR, CSRF, E2E)
-- [x] Thiết lập Config tách biệt bí mật (`.env` không commit, `PetCare-Local.postman_environment.json`)
-- [x] Hoàn thiện Postman Collection (YAML + JSON v2.1) & chạy thực tế bằng Newman + HTMLExtra
-- [x] Đánh giá Postman Extensions & Giới hạn công nghệ
-- [x] Thiết kế & thực thi E2E test (`tests/e2e/test_pet_management_e2e.py`)
-- [x] Tạo `jenkins/Jenkinsfile` & hướng dẫn cài đặt Windows (`jenkins/README.md`) — ghi nhận trung thực chưa chạy trên Jenkins Server
-- [x] Tạo Weekly Report, Work Log, Test Report, Final Report & lưu đầy đủ bằng chứng thực thi
+## 10. Kết luận
+Toàn bộ phần kiểm chứng phần mềm **Luồng 2 – Quản lý thú cưng (Pet Management)** đã được thực hiện đầy đủ từ rà soát SRS, thiết kế 25 Test Case, lập RTM, kiểm thử Postman/Newman, tự động hóa Pytest & E2E, đến tích hợp và chạy thực tế trên Jenkins CI/CD kèm bộ ảnh minh chứng xác thực. Hai lỗi `BUG-PET-01`, `BUG-PET-02` và điểm lệch `SRS-GAP-01` đã được ghi nhận trung thực để nhóm Backend xử lý trước khi nghiệm thu.

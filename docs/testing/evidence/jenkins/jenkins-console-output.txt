@@ -1,0 +1,600 @@
+﻿Started by user [8m[0mDương Như Phong Sơn
+Obtained jenkins/Jenkinsfile from git https://github.com/FONGSOWN/KCPM.git
+[8m[0m[Pipeline] Start of Pipeline
+[8m[0m[Pipeline] node
+Running on [8m[0mJenkins in C:\ProgramData\Jenkins\.jenkins\workspace\KCPM-Pet-Management
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] stage
+[8m[0m[Pipeline] { (Declarative: Checkout SCM)
+[8m[0m[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git.exe rev-parse --resolve-git-dir C:\ProgramData\Jenkins\.jenkins\workspace\KCPM-Pet-Management\.git # timeout=10
+Fetching changes from the remote Git repository
+ > git.exe config remote.origin.url https://github.com/FONGSOWN/KCPM.git # timeout=10
+Fetching upstream changes from https://github.com/FONGSOWN/KCPM.git
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.51.0.windows.1'
+ > git.exe fetch --tags --force --progress -- https://github.com/FONGSOWN/KCPM.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+Checking out Revision 1abd49044d16aa78c5d16949e50cd5a675dae3e1 (refs/remotes/origin/main)
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f 1abd49044d16aa78c5d16949e50cd5a675dae3e1 # timeout=10
+Commit message: "ci(pet-management): use in-process Flask server runner for Newman in Jenkins"
+ > git.exe rev-list --no-walk aa244dbb936ab0d56cd1bd9342cc1eeaf30eeabe # timeout=10
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // stage
+[8m[0m[Pipeline] withEnv
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] withEnv
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] stage
+[8m[0m[Pipeline] { (Checkout)
+[8m[0m[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git.exe rev-parse --resolve-git-dir C:\ProgramData\Jenkins\.jenkins\workspace\KCPM-Pet-Management\.git # timeout=10
+Fetching changes from the remote Git repository
+ > git.exe config remote.origin.url https://github.com/FONGSOWN/KCPM.git # timeout=10
+Fetching upstream changes from https://github.com/FONGSOWN/KCPM.git
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.51.0.windows.1'
+ > git.exe fetch --tags --force --progress -- https://github.com/FONGSOWN/KCPM.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+Checking out Revision 1abd49044d16aa78c5d16949e50cd5a675dae3e1 (refs/remotes/origin/main)
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f 1abd49044d16aa78c5d16949e50cd5a675dae3e1 # timeout=10
+Commit message: "ci(pet-management): use in-process Flask server runner for Newman in Jenkins"
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // stage
+[8m[0m[Pipeline] stage
+[8m[0m[Pipeline] { (Check Environment)
+[8m[0m[Pipeline] powershell
+Using Python: C:\Users\LOQ\AppData\Local\Programs\Python\Python313\python.exe
+Python 3.13.7
+pip 25.2 from C:\Users\LOQ\AppData\Local\Programs\Python\Python313\Lib\site-packages\pip (python 3.13)
+
+git version 2.51.0.windows.1
+powershell.exe : openjdk version "21.0.8" 2025-07-15 LTS
+At C:\ProgramData\Jenkins\.jenkins\workspace\KCPM-Pet-Management@tmp\durable-37c955d6\powershellWrapper.ps1:3 char:1
++ & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Comm ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (openjdk version "21.0.8" 2025-07-15 LTS:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+OpenJDK Runtime Environment Microsoft-11933218 (build 21.0.8+9-LTS)
+OpenJDK 64-Bit Server VM Microsoft-11933218 (build 21.0.8+9-LTS, mixed mode, sharing)
+v22.20.0
+10.9.3
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // stage
+[8m[0m[Pipeline] stage
+[8m[0m[Pipeline] { (Install Dependencies)
+[8m[0m[Pipeline] powershell
+Requirement already satisfied: Flask<4.0,>=3.0 in c:\users\loq\appdata\local\programs\python\python313\lib\site-packages (from -r requirements.txt (line 1)) (3.1.2)
+Requirement already satisfied: pytest<9.0,>=8.0 in c:\users\loq\appdata\local\programs\python\python313\lib\site-packages (from -r requirements.txt (line 2)) (8.4.2)
+Requirement already satisfied: gunicorn in c:\users\loq\appdata\local\programs\python\python313\lib\site-packages (from -r requirements.txt (line 3)) (27.0.1)
+Requirement already satisfied: blinker>=1.9.0 in c:\users\loq\appdata\local\programs\python\python313\lib\site-packages (from Flask<4.0,>=3.0->-r requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: click>=8.1.3 in c:\users\loq\appdata\local\programs\python\python313\lib\site-packages (from Flask<4.0,>=3.0->-r requirements.txt (line 1)) (8.1.8)
+Requirement already satisfied: itsdangerous>=2.2.0 in c:\users\loq\appdata\local\programs\python\python313\lib\site-packages (from Flask<4.0,>=3.0->-r requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: jinja2>=3.1.2 in c:\users\loq\appdata\local\programs\python\python313\lib\site-packages (from Flask<4.0,>=3.0->-r requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: markupsafe>=2.1.1 in c:\users\loq\appdata\local\programs\python\python313\lib\site-packages (from Flask<4.0,>=3.0->-r requirements.txt (line 1)) (3.0.2)
+Requirement already satisfied: werkzeug>=3.1.0 in c:\users\loq\appdata\local\programs\python\python313\lib\site-packages (from Flask<4.0,>=3.0->-r requirements.txt (line 1)) (3.1.3)
+Requirement already satisfied: colorama>=0.4 in c:\users\loq\appdata\local\programs\python\python313\lib\site-packages (from pytest<9.0,>=8.0->-r requirements.txt (line 2)) (0.4.6)
+Requirement already satisfied: iniconfig>=1 in c:\users\loq\appdata\local\programs\python\python313\lib\site-packages (from pytest<9.0,>=8.0->-r requirements.txt (line 2)) (2.3.1)
+Requirement already satisfied: packaging>=20 in c:\users\loq\appdata\local\programs\python\python313\lib\site-packages (from pytest<9.0,>=8.0->-r requirements.txt (line 2)) (25.0)
+Requirement already satisfied: pluggy<2,>=1.5 in c:\users\loq\appdata\local\programs\python\python313\lib\site-packages (from pytest<9.0,>=8.0->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in c:\users\loq\appdata\local\programs\python\python313\lib\site-packages (from pytest<9.0,>=8.0->-r requirements.txt (line 2)) (2.21.1)
+powershell.exe : 
+At C:\ProgramData\Jenkins\.jenkins\workspace\KCPM-Pet-Management@tmp\durable-3e034759\powershellWrapper.ps1:3 char:1
++ & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Comm ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 25.2 -> 26.3.1
+[notice] To update, run: C:\Users\LOQ\AppData\Local\Programs\Python\Python313\python.exe -m pip install --upgrade pip
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // stage
+[8m[0m[Pipeline] stage
+[8m[0m[Pipeline] { (Pytest Baseline)
+[8m[0m[Pipeline] powershell
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-8.4.2, pluggy-1.6.0 -- C:\Users\LOQ\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\ProgramData\Jenkins\.jenkins\workspace\KCPM-Pet-Management
+collecting ... collected 31 items
+
+tests/test_app.py::test_public_pages_return_200 PASSED                   [  3%]
+tests/test_app.py::test_homepage_statistics_use_database_and_count_only_home_visits PASSED [  6%]
+tests/test_app.py::test_homepage_visit_count_persists_after_restart PASSED [  9%]
+tests/test_app.py::test_admin_requires_login PASSED                      [ 12%]
+tests/test_app.py::test_404_returns_html PASSED                          [ 16%]
+tests/test_app.py::test_booking_past_date_rejected PASSED                [ 19%]
+tests/test_app.py::test_booking_missing_fields_rejected PASSED           [ 22%]
+tests/test_app.py::test_booking_invalid_phone_rejected PASSED            [ 25%]
+tests/test_app.py::test_booking_valid_saved_to_db PASSED                 [ 29%]
+tests/test_app.py::test_booking_invalid_service_rejected PASSED          [ 32%]
+tests/test_app.py::test_contact_valid_message_saved PASSED               [ 35%]
+tests/test_app.py::test_contact_invalid_email_rejected PASSED            [ 38%]
+tests/test_app.py::test_admin_login_success PASSED                       [ 41%]
+tests/test_app.py::test_admin_login_wrong_password PASSED                [ 45%]
+tests/test_app.py::test_admin_csrf_protection PASSED                     [ 48%]
+tests/test_app.py::test_admin_logout PASSED                              [ 51%]
+tests/test_app.py::test_admin_create_appointment PASSED                  [ 54%]
+tests/test_app.py::test_admin_update_status PASSED                       [ 58%]
+tests/test_app.py::test_admin_delete_appointment PASSED                  [ 61%]
+tests/test_app.py::test_admin_mark_message_read_and_delete PASSED        [ 64%]
+tests/test_app.py::test_data_persists PASSED                             [ 67%]
+tests/test_app.py::test_admin_can_edit_past_appointment PASSED           [ 70%]
+tests/test_app.py::test_booking_preselect_service PASSED                 [ 74%]
+tests/test_app.py::test_booking_invalid_phone_symbols_only PASSED        [ 77%]
+tests/test_doctor_portal.py::test_doctor_login_success PASSED            [ 80%]
+tests/test_doctor_portal.py::test_doctor_access_pages PASSED             [ 83%]
+tests/test_doctor_portal.py::test_doctor_update_profile PASSED           [ 87%]
+tests/test_doctor_portal.py::test_public_doctor_detail_page PASSED       [ 90%]
+tests/test_doctor_portal.py::test_rbac_doctor_cannot_access_admin PASSED [ 93%]
+tests/test_doctor_portal.py::test_rbac_guest_cannot_access_doctor_dashboard PASSED [ 96%]
+tests/test_doctor_portal.py::test_api_slots_accessible_publicly PASSED   [100%]
+
+- generated xml file: C:\ProgramData\Jenkins\.jenkins\workspace\KCPM-Pet-Management\docs\testing\evidence\jenkins\junit-baseline.xml -
+============================= 31 passed in 55.09s =============================
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // stage
+[8m[0m[Pipeline] stage
+[8m[0m[Pipeline] { (Pytest Pet Management)
+[8m[0m[Pipeline] catchError
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] powershell
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-8.4.2, pluggy-1.6.0 -- C:\Users\LOQ\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\ProgramData\Jenkins\.jenkins\workspace\KCPM-Pet-Management
+collecting ... collected 18 items
+
+tests/pet_management/test_pet_management.py::test_tc_pet_01_anonymous_redirected PASSED [  5%]
+tests/pet_management/test_pet_management.py::test_tc_pet_02_customer_can_view_own_pets PASSED [ 11%]
+tests/pet_management/test_pet_management.py::test_tc_pet_03_doctor_forbidden_on_pets PASSED [ 16%]
+tests/pet_management/test_pet_management.py::test_tc_pet_04_get_new_pet_form PASSED [ 22%]
+tests/pet_management/test_pet_management.py::test_tc_pet_05_create_pet_valid_full PASSED [ 27%]
+tests/pet_management/test_pet_management.py::test_tc_pet_06_create_pet_minimal_required PASSED [ 33%]
+tests/pet_management/test_pet_management.py::test_tc_pet_07_create_pet_missing_required PASSED [ 38%]
+tests/pet_management/test_pet_management.py::test_tc_pet_08_bva_name_over_100_chars PASSED [ 44%]
+tests/pet_management/test_pet_management.py::test_tc_pet_09_bva_negative_weight_observation FAILED [ 50%]
+tests/pet_management/test_pet_management.py::test_tc_pet_10_create_pet_invalid_csrf PASSED [ 55%]
+tests/pet_management/test_pet_management.py::test_tc_pet_11_upload_valid_png PASSED [ 61%]
+tests/pet_management/test_pet_management.py::test_tc_pet_12_upload_invalid_extension_rejected PASSED [ 66%]
+tests/pet_management/test_pet_management.py::test_tc_pet_13_upload_over_5mb_rejected PASSED [ 72%]
+tests/pet_management/test_pet_management.py::test_tc_pet_14_15_16_update_pet_flow PASSED [ 77%]
+tests/pet_management/test_pet_management.py::test_tc_pet_17_idor_and_nonexistent_pet PASSED [ 83%]
+tests/pet_management/test_pet_management.py::test_tc_pet_18_19_20_vaccinations_flow PASSED [ 88%]
+tests/pet_management/test_pet_management.py::test_tc_pet_21_doctor_cannot_access_vaccinations_route PASSED [ 94%]
+tests/pet_management/test_pet_management.py::test_tc_pet_22_23_24_delete_pet_flow PASSED [100%]
+
+================================== FAILURES ===================================
+_______________ test_tc_pet_09_bva_negative_weight_observation ________________
+
+app_ctx = (<Flask 'app'>, 'C:\\Windows\\Temp\\pytest-of-DUONGNHUPHONGSO$\\pytest-4\\test_tc_pet_09_bva_negative_we0\\pet_test.db', 1, 1)
+
+    def test_tc_pet_09_bva_negative_weight_observation(app_ctx):
+        """Kiểm tra hành vi thực tế khi nhập weight = -5 (ghi nhận nếu backend chưa chặn)."""
+        app, db_path, *_ = app_ctx
+        client = app.test_client()
+        login_as(client, "cust_a", "CustPass@123")
+        page = client.get("/pets/new")
+        r = client.post(
+            "/pets/new",
+            data={"csrf_token": get_csrf(page), "name": "NegWeight", "species": "Chó", "weight": "-5"},
+            follow_redirects=False,
+        )
+        # Nếu backend chưa validate weight > 0, r.status_code == 302 (bug thực tế được ghi nhận).
+>       assert r.status_code == 200, "BUG-PET-01: Backend chấp nhận cân nặng âm (-5) mà không báo lỗi validation!"
+E       AssertionError: BUG-PET-01: Backend chấp nhận cân nặng âm (-5) mà không báo lỗi validation!
+E       assert 302 == 200
+E        +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+
+tests\pet_management\test_pet_management.py:218: AssertionError
+- generated xml file: C:\ProgramData\Jenkins\.jenkins\workspace\KCPM-Pet-Management\docs\testing\evidence\jenkins\junit-pet-management.xml -
+=========================== short test summary info ===========================
+FAILED tests/pet_management/test_pet_management.py::test_tc_pet_09_bva_negative_weight_observation - AssertionError: BUG-PET-01: Backend chấp nhận cân nặng âm (-5) mà không báo lỗi validation!
+assert 302 == 200
+ +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+======================== 1 failed, 17 passed in 36.09s ========================
+[8m[0m[Pipeline] }
+ERROR: script returned exit code 1
+Setting overall build result to UNSTABLE
+[8m[0m[Pipeline] // catchError
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // stage
+[8m[0m[Pipeline] stage
+[8m[0m[Pipeline] { (Pytest E2E)
+[8m[0m[Pipeline] catchError
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] powershell
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-8.4.2, pluggy-1.6.0 -- C:\Users\LOQ\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\ProgramData\Jenkins\.jenkins\workspace\KCPM-Pet-Management
+collecting ... collected 1 item
+
+tests/e2e/test_pet_management_e2e.py::test_tc_e2e_01_full_pet_lifecycle_and_booking FAILED [100%]
+
+================================== FAILURES ===================================
+________________ test_tc_e2e_01_full_pet_lifecycle_and_booking ________________
+
+e2e_env = (<Flask 'app'>, 'C:\\Windows\\Temp\\pytest-of-DUONGNHUPHONGSO$\\pytest-5\\test_tc_e2e_01_full_pet_lifecy0\\e2e_pet.db', 1, 1, '2026-12-27')
+
+    def test_tc_e2e_01_full_pet_lifecycle_and_booking(e2e_env):
+        app, db_path, doc_id, svc_id, tomorrow = e2e_env
+        client = app.test_client()
+    
+        # 1. Đăng nhập khách hàng
+        login_page = client.get("/login")
+        r_login = client.post(
+            "/login",
+            data={"csrf_token": get_csrf(login_page), "username": "e2e_customer", "password": "E2EPass@123"},
+            follow_redirects=False,
+        )
+        assert r_login.status_code == 302
+    
+        # 2. Xem danh sách thú cưng ban đầu (trống)
+        r_list = client.get("/pets")
+        assert r_list.status_code == 200
+    
+        # 3. Thêm thú cưng mới
+        new_page = client.get("/pets/new")
+        r_create = client.post(
+            "/pets/new",
+            data={
+                "csrf_token": get_csrf(new_page),
+                "name": "E2E_Milu",
+                "species": "Chó",
+                "breed": "Poodle",
+                "gender": "Đực",
+                "weight": "5.5",
+            },
+            follow_redirects=False,
+        )
+        assert r_create.status_code == 302
+    
+        list_after_create = client.get("/pets")
+        html = list_after_create.get_data(as_text=True)
+        assert "E2E_Milu" in html
+        pet_id = int(re.search(r"/pets/(\d+)/edit", html).group(1))
+    
+        # 4. Chỉnh sửa thông tin thú cưng
+        edit_page = client.get(f"/pets/{pet_id}/edit")
+        r_edit = client.post(
+            f"/pets/{pet_id}/edit",
+            data={
+                "csrf_token": get_csrf(edit_page),
+                "name": "E2E_Milu_Updated",
+                "species": "Chó",
+                "breed": "Toy Poodle",
+                "weight": "6.0",
+            },
+            follow_redirects=False,
+        )
+        assert r_edit.status_code == 302
+        assert "E2E_Milu_Updated" in client.get("/pets").get_data(as_text=True)
+    
+        # 5. Thêm mũi tiêm phòng
+        vacc_page = client.get(f"/pets/{pet_id}/vaccinations")
+        r_vacc = client.post(
+            f"/pets/{pet_id}/vaccinations",
+            data={
+                "csrf_token": get_csrf(vacc_page),
+                "vaccine_name": "5-in-1",
+                "vaccinated_on": date.today().isoformat(),
+            },
+            follow_redirects=False,
+        )
+        assert r_vacc.status_code == 302
+        assert "5-in-1" in client.get(f"/pets/{pet_id}/vaccinations").get_data(as_text=True)
+    
+        # 6. Đặt lịch khám gắn với thú cưng vừa tạo
+        book_page = client.get("/dat-lich")
+        r_book = client.post(
+            "/dat-lich",
+            data={
+                "csrf_token": get_csrf(book_page),
+                "pet_id": str(pet_id),
+                "doctor_id": str(doc_id),
+                "service_id": str(svc_id),
+                "appointment_date": tomorrow,
+                "time_slot": "09:00",
+                "note": "E2E booking",
+            },
+            follow_redirects=False,
+        )
+        assert r_book.status_code == 302
+    
+        # 7. Kiểm tra lịch hẹn đã lưu đúng pet_id
+        with sqlite3.connect(db_path) as db:
+            appt = db.execute("SELECT pet_id, pet_name FROM appointments ORDER BY id DESC LIMIT 1").fetchone()
+        assert appt is not None
+        assert appt[0] == pet_id
+        assert appt[1] == "E2E_Milu_Updated"
+    
+        # 8. Xóa thú cưng & kiểm tra dọn dẹp dữ liệu
+        pets_page = client.get("/pets")
+>       r_del = client.post(
+            f"/pets/{pet_id}/delete",
+            data={"csrf_token": get_csrf(pets_page)},
+            follow_redirects=False,
+        )
+
+tests\e2e\test_pet_management_e2e.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LOQ\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1167: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LOQ\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\LOQ\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1116: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LOQ\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:988: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LOQ\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1264: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LOQ\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LOQ\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LOQ\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LOQ\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LOQ\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\LOQ\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app.py:314: in wrapped
+    return view(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+pet_id = 1
+
+    @app.post("/pets/<int:pet_id>/delete")
+    @role_required("CUSTOMER")
+    def delete_pet(pet_id):
+        pet_or_404(pet_id)
+>       get_db().execute("DELETE FROM pets WHERE id=?", (pet_id,))
+E       sqlite3.IntegrityError: FOREIGN KEY constraint failed
+
+app.py:700: IntegrityError
+- generated xml file: C:\ProgramData\Jenkins\.jenkins\workspace\KCPM-Pet-Management\docs\testing\evidence\jenkins\junit-e2e.xml -
+=========================== short test summary info ===========================
+FAILED tests/e2e/test_pet_management_e2e.py::test_tc_e2e_01_full_pet_lifecycle_and_booking - sqlite3.IntegrityError: FOREIGN KEY constraint failed
+============================== 1 failed in 2.16s ==============================
+[8m[0m[Pipeline] }
+ERROR: script returned exit code 1
+[8m[0m[Pipeline] // catchError
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // stage
+[8m[0m[Pipeline] stage
+[8m[0m[Pipeline] { (Newman API Tests)
+[8m[0m[Pipeline] catchError
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] powershell
+powershell.exe : 127.0.0.1 - - [26/Dec/2026 21:42:53] "GET /login HTTP/1.1" 200 -
+At C:\ProgramData\Jenkins\.jenkins\workspace\KCPM-Pet-Management@tmp\durable-aba54c59\powershellWrapper.ps1:3 char:1
++ & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Comm ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (127.0.0.1 - - [...HTTP/1.1" 200 -:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm warn deprecated har-validator@5.1.5: this library is no longer supported
+npm warn deprecated uuid@3.4.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will 
+likely be deprecated in 2028).
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will 
+likely be deprecated in 2028).
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will 
+likely be deprecated in 2028).
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will 
+likely be deprecated in 2028).
+npm warn deprecated uuid@9.0.1: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will 
+likely be deprecated in 2028).
+npm warn deprecated @faker-js/faker@5.5.3: Please update to a newer version.
+newman
+
+PetCare - Pet Management Testing
+
+□ 00 - Setup
+└ List pets without login (expects 302)
+127.0.0.1 - - [26/Dec/2026 21:43:15] "GET /pets HTTP/1.1" 302 -
+  GET http://127.0.0.1:5055/pets [302 FOUND, 665B, 28ms]
+  √  Anonymous user is redirected (302)
+  √  Redirect goes to /login
+
+└ Get login page
+127.0.0.1 - - [26/Dec/2026 21:43:15] "GET /login HTTP/1.1" 200 -
+  GET http://127.0.0.1:5055/login [200 OK, 12.57kB, 6ms]
+  √  Status code is 200
+  √  Response is an HTML page
+  √  Login form contains a CSRF token
+
+└ Login as customer
+127.0.0.1 - - [26/Dec/2026 21:43:15] "POST /login HTTP/1.1" 302 -
+  POST http://127.0.0.1:5055/login [302 FOUND, 593B, 165ms]
+  √  Login succeeds with 302 redirect
+  √  Redirects to an internal path (not back to /login)
+  √  Session cookie is set
+
+□ 01 - View Pets
+└ List my pets
+127.0.0.1 - - [26/Dec/2026 21:43:15] "GET /pets HTTP/1.1" 200 -
+  GET http://127.0.0.1:5055/pets [200 OK, 16.94kB, 58ms]
+  √  Status code is 200
+  √  Response is an HTML page (not JSON)
+  √  Response time is under 2000 ms
+  √  Page body is not empty
+
+□ 02 - Create Pet
+└ Get new pet form
+127.0.0.1 - - [26/Dec/2026 21:43:15] "GET /pets/new HTTP/1.1" 200 -
+  GET http://127.0.0.1:5055/pets/new [200 OK, 13.17kB, 16ms]
+  √  Status code is 200
+  √  Form contains CSRF token
+
+└ Create pet - valid data
+127.0.0.1 - - [26/Dec/2026 21:43:15] "POST /pets/new HTTP/1.1" 302 -
+  POST http://127.0.0.1:5055/pets/new [302 FOUND, 700B, 17ms]
+  √  Pet created - 302 redirect
+  √  Redirects to /pets
+
+└ Verify created pet and extract petId
+127.0.0.1 - - [26/Dec/2026 21:43:15] "GET /pets HTTP/1.1" 200 -
+  GET http://127.0.0.1:5055/pets [200 OK, 21.01kB, 10ms]
+  √  Status code is 200
+  √  Created pet Buddy appears in /pets
+  √  Extracted petId from HTML
+
+└ Create pet - missing required fields
+127.0.0.1 - - [26/Dec/2026 21:43:16] "POST /pets/new HTTP/1.1" 200 -
+  POST http://127.0.0.1:5055/pets/new [200 OK, 13.64kB, 8ms]
+  √  Form is re-rendered with status 200 (not redirected)
+  √  Response is HTML
+  √  No Location header (pet not saved)
+
+└ Create pet - invalid CSRF token
+127.0.0.1 - - [26/Dec/2026 21:43:16] "POST /pets/new HTTP/1.1" 400 -
+  POST http://127.0.0.1:5055/pets/new [400 BAD REQUEST, 9.4kB, 25ms]
+  √  Invalid CSRF token is rejected with 400
+
+□ 03 - Update Pet
+└ Get edit pet form
+127.0.0.1 - - [26/Dec/2026 21:43:16] "GET /pets/3/edit HTTP/1.1" 200 -
+  GET http://127.0.0.1:5055/pets/3/edit [200 OK, 13.24kB, 8ms]
+  √  Status code is 200
+  √  Form contains CSRF token
+
+└ Update pet - valid data
+127.0.0.1 - - [26/Dec/2026 21:43:16] "POST /pets/3/edit HTTP/1.1" 302 -
+  POST http://127.0.0.1:5055/pets/3/edit [302 FOUND, 700B, 15ms]
+  √  Pet updated - 302 redirect
+  √  Redirects to /pets
+
+└ Verify updated pet
+127.0.0.1 - - [26/Dec/2026 21:43:16] "GET /pets HTTP/1.1" 200 -
+  GET http://127.0.0.1:5055/pets [200 OK, 21.04kB, 7ms]
+  √  Status code is 200
+  √  Updated pet name Buddy Updated appears in /pets
+
+└ Update pet - missing name
+127.0.0.1 - - [26/Dec/2026 21:43:16] "POST /pets/3/edit HTTP/1.1" 200 -
+  POST http://127.0.0.1:5055/pets/3/edit [200 OK, 13.75kB, 9ms]
+  √  Form re-rendered with status 200
+  √  No Location header
+
+└ Edit non-existent pet
+127.0.0.1 - - [26/Dec/2026 21:43:16] "GET /pets/999999/edit HTTP/1.1" 404 -
+  GET http://127.0.0.1:5055/pets/999999/edit [404 NOT FOUND, 9.41kB, 7ms]
+  √  Non-existent pet returns 404
+
+□ 04 - Delete Pet
+└ Delete pet - invalid CSRF token
+127.0.0.1 - - [26/Dec/2026 21:43:16] "POST /pets/3/delete HTTP/1.1" 400 -
+  POST http://127.0.0.1:5055/pets/3/delete [400 BAD REQUEST, 9.4kB, 6ms]
+  √  Invalid CSRF token rejected with 400
+
+└ Delete non-existent pet
+127.0.0.1 - - [26/Dec/2026 21:43:16] "POST /pets/999999/delete HTTP/1.1" 404 -
+  POST http://127.0.0.1:5055/pets/999999/delete [404 NOT FOUND, 9.41kB, 8ms]
+  √  Non-existent pet returns 404
+
+└ Delete pet - valid
+127.0.0.1 - - [26/Dec/2026 21:43:17] "POST /pets/3/delete HTTP/1.1" 302 -
+  POST http://127.0.0.1:5055/pets/3/delete [302 FOUND, 700B, 14ms]
+  √  Pet deleted - 302 redirect
+  √  Redirects to /pets
+
+└ Verify deleted pet removed
+127.0.0.1 - - [26/Dec/2026 21:43:17] "GET /pets HTTP/1.1" 200 -
+  GET http://127.0.0.1:5055/pets [200 OK, 17.42kB, 10ms]
+  √  Status code is 200
+  √  Deleted pet Buddy Updated no longer appears in /pets
+
+□ 05 - Vaccinations
+└ List vaccinations
+127.0.0.1 - - [26/Dec/2026 21:43:17] "GET /pets/2/vaccinations HTTP/1.1" 200 -
+  GET http://127.0.0.1:5055/pets/2/vaccinations [200 OK, 12.72kB, 11ms]
+  √  Status code is 200
+  √  Response is HTML
+  √  Page has a CSRF token for the add form
+
+└ Add vaccination - valid
+127.0.0.1 - - [26/Dec/2026 21:43:17] "POST /pets/2/vaccinations HTTP/1.1" 302 -
+  POST http://127.0.0.1:5055/pets/2/vaccinations [302 FOUND, 737B, 13ms]
+  √  Vaccination added - 302 redirect
+  √  Redirects back to the vaccinations page
+
+└ Verify vaccination added
+127.0.0.1 - - [26/Dec/2026 21:43:17] "GET /pets/2/vaccinations HTTP/1.1" 200 -
+  GET http://127.0.0.1:5055/pets/2/vaccinations [200 OK, 13.16kB, 9ms]
+  √  Status code is 200
+  √  Added vaccine Rabies appears in list
+
+└ Add vaccination - missing fields
+127.0.0.1 - - [26/Dec/2026 21:43:17] "POST /pets/2/vaccinations HTTP/1.1" 200 -
+  POST http://127.0.0.1:5055/pets/2/vaccinations [200 OK, 13.17kB, 9ms]
+  √  Page re-rendered with status 200
+  √  No redirect (record not saved)
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                22 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                44 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                47 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 2.5s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 216.27kB (approx)                         │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 20ms [min: 6ms, max: 165ms, s.d.: 33ms] │
+└────────────────────────────────────────────────────────────────┘
+Seed dữ liệu thành công!
+  - Khách hàng: demo_customer
+  - Bác sĩ:     demo_doctor
+  - Thu ngân:   demo_cashier
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // catchError
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // stage
+[8m[0m[Pipeline] stage
+[8m[0m[Pipeline] { (Declarative: Post Actions)
+[8m[0m[Pipeline] junit
+Recording test results
+[Checks API] No suitable checks publisher found.
+[8m[0m[Pipeline] archiveArtifacts
+Archiving artifacts
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // stage
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // withEnv
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // withEnv
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // node
+[8m[0m[Pipeline] End of Pipeline
+Finished: UNSTABLE
+
