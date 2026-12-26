@@ -1,0 +1,27 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/login'
+order: 2000
+settings:
+  followRedirects: false
+body:
+  type: urlencoded
+  content:
+    - key: csrf_token
+      value: '{{csrfToken}}'
+    - key: username
+      value: '{{username}}'
+    - key: password
+      value: '{{password}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Login succeeds with 302 redirect', () => pm.response.to.have.status(302));
+      pm.test('Redirects to an internal path (not back to /login)', () => {
+        const loc = pm.response.headers.get('Location') || '';
+        pm.expect(loc).to.not.include('/login');
+      });
+      pm.test('Session cookie is set', () => {
+        pm.expect(pm.cookies.has('session')).to.be.true;
+      });

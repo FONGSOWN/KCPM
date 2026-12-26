@@ -1,0 +1,4 @@
+$kind: collection
+name: 05 - Vaccinations
+order: 5000
+description: Vaccination records for a pet (petId). Run before deleting the pet.

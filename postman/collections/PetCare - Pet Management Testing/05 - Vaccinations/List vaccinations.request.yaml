@@ -1,0 +1,14 @@
+$kind: http-request
+method: GET
+url: '{{baseUrl}}/pets/:petId/vaccinations'
+order: 1000
+pathVariables:
+  - key: petId
+    value: '{{petId}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is 200', () => pm.response.to.have.status(200));
+      pm.test('Response is HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html'));
+      pm.test('Page has a CSRF token for the add form', () => pm.expect(pm.collectionVariables.get('csrfToken')).to.not.be.empty);

@@ -1,0 +1,4 @@
+$kind: collection
+name: 03 - Update Pet
+order: 3000
+description: Set the environment variable petId to the id of a pet owned by the logged-in customer (see the edit links on GET /pets).

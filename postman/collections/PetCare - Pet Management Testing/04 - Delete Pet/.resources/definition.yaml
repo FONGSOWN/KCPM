@@ -1,0 +1,4 @@
+$kind: collection
+name: 04 - Delete Pet
+order: 4000
+description: Deletion is a form POST (/pets/<id>/delete), not an HTTP DELETE. Use a test pet id - deletion is permanent.

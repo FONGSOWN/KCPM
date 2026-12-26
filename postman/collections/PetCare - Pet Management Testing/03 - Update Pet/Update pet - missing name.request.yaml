@@ -1,0 +1,24 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/pets/:petId/edit'
+order: 3000
+pathVariables:
+  - key: petId
+    value: '{{petId}}'
+settings:
+  followRedirects: false
+body:
+  type: urlencoded
+  content:
+    - key: csrf_token
+      value: '{{csrfToken}}'
+    - key: name
+      value: ''
+    - key: species
+      value: Dog
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Form re-rendered with status 200', () => pm.response.to.have.status(200));
+      pm.test('No redirect (update rejected)', () => pm.expect(pm.response.headers.has('Location')).to.be.false);

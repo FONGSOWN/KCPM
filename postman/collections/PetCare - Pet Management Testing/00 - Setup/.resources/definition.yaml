@@ -1,0 +1,4 @@
+$kind: collection
+name: 00 - Setup
+order: 0
+description: Login with a CUSTOMER account (session cookie + CSRF). Run this folder first.

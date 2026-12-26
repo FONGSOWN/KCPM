@@ -1,0 +1,21 @@
+$kind: http-request
+name: List pets without login (expects redirect)
+method: GET
+url: '{{baseUrl}}/pets'
+order: 2000
+description: Run this one with cookies cleared (Cookies > remove session) - the app redirects anonymous users to /login?next=/pets.
+settings:
+  followRedirects: false
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Only meaningful when no session cookie is stored.
+      if (pm.cookies.has('session') && pm.response.code === 200) {
+        console.log('Session cookie present - clear cookies to test the anonymous case.');
+      } else {
+        pm.test('Anonymous user is redirected (302)', () => pm.response.to.have.status(302));
+        pm.test('Redirect goes to /login', () => {
+          pm.expect(pm.response.headers.get('Location')).to.include('/login');
+        });
+      }

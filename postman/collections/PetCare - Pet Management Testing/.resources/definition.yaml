@@ -1,0 +1,30 @@
+$kind: collection
+name: PetCare - Pet Management Testing
+description: |-
+  Tests for the Pet Management module of the PetCare Flask app (customer role).
+
+  IMPORTANT: PetCare is a server-rendered Flask app, NOT a REST/JSON API.
+  - Responses are HTML pages or 302 redirects (no JSON).
+  - Authentication is a Flask session cookie (set by POST /login).
+  - Every POST needs a `csrf_token` form field that matches the session.
+  - Data is sent as application/x-www-form-urlencoded.
+
+  How to run: select the environment "PetCare - Local", set username/password
+  of a CUSTOMER account, then run folder "00 - Setup" first, then 01 -> 05.
+  Postman keeps the session cookie automatically. The collection-level script
+  refreshes `csrfToken` from every HTML page that contains a csrf_token field.
+variables:
+  - key: csrfToken
+    value: ''
+  - key: petId
+    value: ''
+scripts:
+  - type: http:afterResponse
+    language: text/javascript
+    code: |-
+      // Refresh CSRF token from any HTML form returned by the server
+      const body = pm.response.text() || '';
+      const m = body.match(/name="csrf_token"\s+value="([^"]+)"/) || body.match(/value="([^"]+)"\s+name="csrf_token"/);
+      if (m) {
+        pm.collectionVariables.set('csrfToken', m[1]);
+      }

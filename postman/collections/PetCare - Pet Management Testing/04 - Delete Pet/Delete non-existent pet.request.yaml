@@ -1,0 +1,19 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/pets/:petId/delete'
+order: 2000
+pathVariables:
+  - key: petId
+    value: '999999'
+settings:
+  followRedirects: false
+body:
+  type: urlencoded
+  content:
+    - key: csrf_token
+      value: '{{csrfToken}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Unknown or not-owned pet returns 404', () => pm.response.to.have.status(404));
