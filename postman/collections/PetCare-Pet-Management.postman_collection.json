@@ -1,0 +1,634 @@
+{
+  "info": {
+    "_postman_id": "petcare-pet-management-v21",
+    "name": "PetCare - Pet Management Testing",
+    "description": "Tests for the Pet Management module of the PetCare Flask app (customer role). Server-rendered HTML + Session Cookie + CSRF Token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "csrfToken", "value": "" },
+    { "key": "petId", "value": "" },
+    { "key": "vaccPetId", "value": "" }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const body = pm.response.text() || '';",
+          "const m = body.match(/name=\"csrf_token\"\\s+value=\"([^\"]+)\"/) || body.match(/value=\"([^\"]+)\"\\s+name=\"csrf_token\"/);",
+          "if (m) {",
+          "  pm.collectionVariables.set('csrfToken', m[1]);",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "00 - Setup",
+      "item": [
+        {
+          "name": "List pets without login (expects 302)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Anonymous user is redirected (302)', () => pm.response.to.have.status(302));",
+                  "pm.test('Redirect goes to /login', () => {",
+                  "  pm.expect(pm.response.headers.get('Location')).to.include('/login');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/pets", "host": ["{{baseUrl}}"], "path": ["pets"] }
+          }
+        },
+        {
+          "name": "Get login page",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response is an HTML page', () => {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+                  "});",
+                  "pm.test('Login form contains a CSRF token', () => {",
+                  "  pm.expect(pm.collectionVariables.get('csrfToken')).to.be.a('string').and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/login", "host": ["{{baseUrl}}"], "path": ["login"] }
+          }
+        },
+        {
+          "name": "Login as customer",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login succeeds with 302 redirect', () => pm.response.to.have.status(302));",
+                  "pm.test('Redirects to an internal path (not back to /login)', () => {",
+                  "  const loc = pm.response.headers.get('Location') || '';",
+                  "  pm.expect(loc).to.not.include('/login');",
+                  "});",
+                  "pm.test('Session cookie is set', () => {",
+                  "  pm.expect(pm.cookies.has('session')).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "csrf_token", "value": "{{csrfToken}}", "type": "text" },
+                { "key": "username", "value": "{{username}}", "type": "text" },
+                { "key": "password", "value": "{{password}}", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/login", "host": ["{{baseUrl}}"], "path": ["login"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "01 - View Pets",
+      "item": [
+        {
+          "name": "List my pets",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response is an HTML page (not JSON)', () => {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+                  "});",
+                  "pm.test('Response time is under 2000 ms', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test('Page body is not empty', () => pm.expect(pm.response.text().length).to.be.above(0));",
+                  "const m = (pm.response.text() || '').match(/\\/pets\\/(\\d+)\\/vaccinations/);",
+                  "if (m) { pm.collectionVariables.set('vaccPetId', m[1]); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/pets", "host": ["{{baseUrl}}"], "path": ["pets"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Create Pet",
+      "item": [
+        {
+          "name": "Get new pet form",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Form contains CSRF token', () => pm.expect(pm.collectionVariables.get('csrfToken')).to.not.be.empty);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/pets/new", "host": ["{{baseUrl}}"], "path": ["pets", "new"] }
+          }
+        },
+        {
+          "name": "Create pet - valid data",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Pet created - 302 redirect', () => pm.response.to.have.status(302));",
+                  "pm.test('Redirects to /pets', () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/pets\\/?$/));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "csrf_token", "value": "{{csrfToken}}", "type": "text" },
+                { "key": "name", "value": "Buddy", "type": "text" },
+                { "key": "species", "value": "Dog", "type": "text" },
+                { "key": "breed", "value": "Golden Retriever", "type": "text" },
+                { "key": "birth_date", "value": "2022-05-10", "type": "text" },
+                { "key": "gender", "value": "Đực", "type": "text" },
+                { "key": "weight", "value": "12.5", "type": "text" },
+                { "key": "medical_history", "value": "None", "type": "text" },
+                { "key": "allergies", "value": "None", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/pets/new", "host": ["{{baseUrl}}"], "path": ["pets", "new"] }
+          }
+        },
+        {
+          "name": "Verify created pet and extract petId",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.text() || '';",
+                  "pm.test('Created pet Buddy appears in /pets', () => pm.expect(body).to.include('Buddy'));",
+                  "const m = body.match(/\\/pets\\/(\\d+)\\/edit/);",
+                  "pm.test('Extracted petId from HTML', () => pm.expect(m).to.not.be.null);",
+                  "if (m) {",
+                  "  pm.collectionVariables.set('petId', m[1]);",
+                  "  if (!pm.collectionVariables.get('vaccPetId')) pm.collectionVariables.set('vaccPetId', m[1]);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/pets", "host": ["{{baseUrl}}"], "path": ["pets"] }
+          }
+        },
+        {
+          "name": "Create pet - missing required fields",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Form is re-rendered with status 200 (not redirected)', () => pm.response.to.have.status(200));",
+                  "pm.test('Response is HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html'));",
+                  "pm.test('No Location header (pet not saved)', () => pm.expect(pm.response.headers.has('Location')).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "csrf_token", "value": "{{csrfToken}}", "type": "text" },
+                { "key": "name", "value": "", "type": "text" },
+                { "key": "species", "value": "", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/pets/new", "host": ["{{baseUrl}}"], "path": ["pets", "new"] }
+          }
+        },
+        {
+          "name": "Create pet - invalid CSRF token",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Invalid CSRF token is rejected with 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "csrf_token", "value": "invalid-token", "type": "text" },
+                { "key": "name", "value": "Hacker Pet", "type": "text" },
+                { "key": "species", "value": "Cat", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/pets/new", "host": ["{{baseUrl}}"], "path": ["pets", "new"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Update Pet",
+      "item": [
+        {
+          "name": "Get edit pet form",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Form contains CSRF token', () => pm.expect(pm.collectionVariables.get('csrfToken')).to.not.be.empty);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/pets/{{petId}}/edit", "host": ["{{baseUrl}}"], "path": ["pets", "{{petId}}", "edit"] }
+          }
+        },
+        {
+          "name": "Update pet - valid data",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Pet updated - 302 redirect', () => pm.response.to.have.status(302));",
+                  "pm.test('Redirects to /pets', () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/pets\\/?$/));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "csrf_token", "value": "{{csrfToken}}", "type": "text" },
+                { "key": "name", "value": "Buddy Updated", "type": "text" },
+                { "key": "species", "value": "Dog", "type": "text" },
+                { "key": "breed", "value": "Golden Retriever", "type": "text" },
+                { "key": "birth_date", "value": "2022-05-10", "type": "text" },
+                { "key": "gender", "value": "Đực", "type": "text" },
+                { "key": "weight", "value": "13.2", "type": "text" },
+                { "key": "medical_history", "value": "Updated via Postman", "type": "text" },
+                { "key": "allergies", "value": "None", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/pets/{{petId}}/edit", "host": ["{{baseUrl}}"], "path": ["pets", "{{petId}}", "edit"] }
+          }
+        },
+        {
+          "name": "Verify updated pet",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Updated pet name Buddy Updated appears in /pets', () => pm.expect(pm.response.text()).to.include('Buddy Updated'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/pets", "host": ["{{baseUrl}}"], "path": ["pets"] }
+          }
+        },
+        {
+          "name": "Update pet - missing name",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Form re-rendered with status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('No Location header', () => pm.expect(pm.response.headers.has('Location')).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "csrf_token", "value": "{{csrfToken}}", "type": "text" },
+                { "key": "name", "value": "", "type": "text" },
+                { "key": "species", "value": "Dog", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/pets/{{petId}}/edit", "host": ["{{baseUrl}}"], "path": ["pets", "{{petId}}", "edit"] }
+          }
+        },
+        {
+          "name": "Edit non-existent pet",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Non-existent pet returns 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/pets/999999/edit", "host": ["{{baseUrl}}"], "path": ["pets", "999999", "edit"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Delete Pet",
+      "item": [
+        {
+          "name": "Delete pet - invalid CSRF token",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Invalid CSRF token rejected with 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "csrf_token", "value": "invalid-token", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/pets/{{petId}}/delete", "host": ["{{baseUrl}}"], "path": ["pets", "{{petId}}", "delete"] }
+          }
+        },
+        {
+          "name": "Delete non-existent pet",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Non-existent pet returns 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "csrf_token", "value": "{{csrfToken}}", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/pets/999999/delete", "host": ["{{baseUrl}}"], "path": ["pets", "999999", "delete"] }
+          }
+        },
+        {
+          "name": "Delete pet - valid",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Pet deleted - 302 redirect', () => pm.response.to.have.status(302));",
+                  "pm.test('Redirects to /pets', () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/pets\\/?$/));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "csrf_token", "value": "{{csrfToken}}", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/pets/{{petId}}/delete", "host": ["{{baseUrl}}"], "path": ["pets", "{{petId}}", "delete"] }
+          }
+        },
+        {
+          "name": "Verify deleted pet removed",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Deleted pet Buddy Updated no longer appears in /pets', () => pm.expect(pm.response.text()).to.not.include('Buddy Updated'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/pets", "host": ["{{baseUrl}}"], "path": ["pets"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Vaccinations",
+      "item": [
+        {
+          "name": "List vaccinations",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response is HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html'));",
+                  "pm.test('Page has a CSRF token for the add form', () => pm.expect(pm.collectionVariables.get('csrfToken')).to.not.be.empty);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/pets/{{vaccPetId}}/vaccinations", "host": ["{{baseUrl}}"], "path": ["pets", "{{vaccPetId}}", "vaccinations"] }
+          }
+        },
+        {
+          "name": "Add vaccination - valid",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Vaccination added - 302 redirect', () => pm.response.to.have.status(302));",
+                  "pm.test('Redirects back to the vaccinations page', () => {",
+                  "  pm.expect(pm.response.headers.get('Location')).to.include('/vaccinations');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "csrf_token", "value": "{{csrfToken}}", "type": "text" },
+                { "key": "vaccine_name", "value": "Rabies", "type": "text" },
+                { "key": "vaccinated_on", "value": "2026-01-15", "type": "text" },
+                { "key": "due_on", "value": "2027-01-15", "type": "text" },
+                { "key": "note", "value": "Added via Postman", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/pets/{{vaccPetId}}/vaccinations", "host": ["{{baseUrl}}"], "path": ["pets", "{{vaccPetId}}", "vaccinations"] }
+          }
+        },
+        {
+          "name": "Verify vaccination added",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Added vaccine Rabies appears in list', () => pm.expect(pm.response.text()).to.include('Rabies'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/pets/{{vaccPetId}}/vaccinations", "host": ["{{baseUrl}}"], "path": ["pets", "{{vaccPetId}}", "vaccinations"] }
+          }
+        },
+        {
+          "name": "Add vaccination - missing fields",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Page re-rendered with status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('No redirect (record not saved)', () => pm.expect(pm.response.headers.has('Location')).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "csrf_token", "value": "{{csrfToken}}", "type": "text" },
+                { "key": "vaccine_name", "value": "", "type": "text" },
+                { "key": "vaccinated_on", "value": "", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/pets/{{vaccPetId}}/vaccinations", "host": ["{{baseUrl}}"], "path": ["pets", "{{vaccPetId}}", "vaccinations"] }
+          }
+        }
+      ]
+    }
+  ]
+}

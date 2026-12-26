@@ -4,7 +4,7 @@ url: '{{baseUrl}}/pets/:petId/vaccinations'
 order: 3000
 pathVariables:
   - key: petId
-    value: '{{petId}}'
+    value: '{{vaccPetId}}'
 settings:
   followRedirects: false
 body:

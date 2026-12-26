@@ -4,7 +4,7 @@ url: '{{baseUrl}}/pets/:petId/vaccinations'
 order: 1000
 pathVariables:
   - key: petId
-    value: '{{petId}}'
+    value: '{{vaccPetId}}'
 scripts:
   - type: afterResponse
     language: text/javascript

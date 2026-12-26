@@ -18,6 +18,8 @@ variables:
     value: ''
   - key: petId
     value: ''
+  - key: vaccPetId
+    value: ''
 scripts:
   - type: http:afterResponse
     language: text/javascript

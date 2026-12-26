@@ -12,3 +12,8 @@ scripts:
       });
       pm.test('Response time is under 2000 ms', () => pm.expect(pm.response.responseTime).to.be.below(2000));
       pm.test('Page body is not empty', () => pm.expect(pm.response.text().length).to.be.above(0));
+      const body = pm.response.text() || '';
+      const m = body.match(/\/pets\/(\d+)\/vaccinations/);
+      if (m) {
+        pm.collectionVariables.set('vaccPetId', m[1]);
+      }
