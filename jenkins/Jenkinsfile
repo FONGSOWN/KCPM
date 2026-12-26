@@ -89,40 +89,8 @@ pipeline {
                 catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
                     powershell '''
                         $py = if (Get-Command python -ErrorAction SilentlyContinue) { "python" } else { $env:PYTHON_BIN }
-                        $dbTest = Join-Path $PWD "instance\\petcare_ci.db"
-                        if (Test-Path $dbTest) { Remove-Item $dbTest -Force }
-
-                        & $py -c "import seed_demo; from app import create_app; app = create_app({'DATABASE': r'$dbTest'}); seed_demo.create_app = lambda: app; seed_demo.main()"
+                        & $py jenkins/run_newman_ci.py
                         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-                        $serverScript = Join-Path $env:TEMP "petcare_ci_server.py"
-                        @"
-from app import create_app
-app = create_app({'DATABASE': r'$dbTest'})
-app.run(host='127.0.0.1', port=5055, use_reloader=False)
-"@ | Set-Content -Path $serverScript -Encoding UTF8
-
-                        $proc = Start-Process -FilePath $py -ArgumentList "`"$serverScript`"" -WorkingDirectory $PWD -PassThru -WindowStyle Hidden
-                        $ready = $false
-                        for ($i = 0; $i -lt 30; $i++) {
-                            try {
-                                $resp = Invoke-WebRequest -Uri "http://127.0.0.1:5055/login" -UseBasicParsing -TimeoutSec 2
-                                if ($resp.StatusCode -eq 200) { $ready = $true; break }
-                            } catch { Start-Sleep -Milliseconds 500 }
-                        }
-                        if (-not $ready) {
-                            if ($proc -and !$proc.HasExited) { Stop-Process -Id $proc.Id -Force }
-                            throw "Flask server failed to start on port 5055"
-                        }
-
-                        try {
-                            npx --yes -p newman -p newman-reporter-htmlextra newman run "postman/collections/PetCare-Pet-Management.postman_collection.json" -e "postman/environments/PetCare-Local.postman_environment.json" --env-var "baseUrl=$env:BASE_URL" --env-var "username=demo_customer" --env-var "password=$env:PETCARE_DEMO_PASSWORD" -r cli,htmlextra,junit --reporter-htmlextra-export "docs/testing/evidence/jenkins/newman-ci-report.html" --reporter-junit-export "docs/testing/evidence/jenkins/junit-newman.xml"
-                            $newmanExit = $LASTEXITCODE
-                        } finally {
-                            if ($proc -and !$proc.HasExited) { Stop-Process -Id $proc.Id -Force }
-                            if (Test-Path $dbTest) { Remove-Item $dbTest -Force }
-                        }
-                        if ($newmanExit -ne 0) { exit $newmanExit }
                     '''
                 }
             }
