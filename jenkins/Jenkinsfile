@@ -1,0 +1,58 @@
+pipeline {
+    agent any
+
+    environment {
+        FLASK_APP = 'app.py'
+        PETCARE_SECRET_KEY = 'ci-test-secret-key-not-for-prod'
+        PETCARE_DEMO_PASSWORD = 'CiDemoPass@123'
+        TEST_PORT = '5055'
+        BASE_URL = 'http://127.0.0.1:5055'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Setup Python Environment') {
+            steps {
+                bat '''
+                    python --version
+                    python -m pip install --upgrade pip
+                    pip install -r requirements.txt
+                '''
+            }
+        }
+
+        stage('Run Pytest (Unit + Pet Management + E2E)') {
+            steps {
+                bat '''
+                    if not exist "docs\\testing\\evidence\\pet-management" mkdir "docs\\testing\\evidence\\pet-management"
+                    python -m pytest tests/ --junitxml=docs/testing/evidence/pet-management/pytest-results.xml -v
+                '''
+            }
+        }
+
+        stage('Start Flask Test Server & Run Newman') {
+            steps {
+                bat '''
+                    set PETCARE_DB_TEST=instance\\petcare_ci.db
+                    if exist instance\\petcare_ci.db del /f /q instance\\petcare_ci.db
+                    python seed_demo.py
+                    start /B cmd /c "python -c \"from app import create_app; create_app().run(host='127.0.0.1', port=%TEST_PORT%, use_reloader=False)\""
+                    timeout /t 4 /nobreak > nul
+                    npx --yes -p newman -p newman-reporter-htmlextra newman run "postman/collections/PetCare-Pet-Management.postman_collection.json" -e "postman/environments/PetCare-Local.postman_environment.json" --env-var "baseUrl=%BASE_URL%" --env-var "username=demo_customer" --env-var "password=%PETCARE_DEMO_PASSWORD%" -r cli,htmlextra --reporter-htmlextra-export "docs/testing/evidence/pet-management/newman-report.html"
+                '''
+            }
+        }
+    }
+
+    post {
+        always {
+            junit allowEmptyResults: true, testResults: 'docs/testing/evidence/pet-management/pytest-results.xml'
+            archiveArtifacts artifacts: 'docs/testing/evidence/pet-management/*', allowEmptyArchive: true
+        }
+    }
+}
