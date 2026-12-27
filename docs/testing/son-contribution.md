@@ -23,7 +23,7 @@
 ## 2. Công việc đã thực hiện
 
 ### Công việc 1 – Rà soát SRS
-- Đọc và phân tích toàn bộ `docs/SRS_PetCare.md`, `docs/SAD_PetCare.md`, `docs/WBS_PetCare.md` cùng mã nguồn `app.py` và các template (`pets.html`, `pet_form.html`, `vaccinations.html`).
+- Đọc và phân tích toàn bộ [docs/SRS_PetCare.md](../SRS_PetCare.md), [docs/SAD_PetCare.md](../SAD_PetCare.md), [docs/WBS_PetCare.md](../WBS_PetCare.md) cùng mã nguồn [app.py](../../app.py) và các template ([pets.html](../../templates/pets.html), [pet_form.html](../../templates/pet_form.html), [vaccinations.html](../../templates/vaccinations.html)).
 - Xác định toàn bộ yêu cầu chức năng (`FR-10` đến `FR-15`, `FR-04`, `FR-05`, `FR-20`) và phi chức năng (`NFR-01` đến `NFR-04`) thuộc Luồng 2.
 - Đối chiếu từng yêu cầu với code thực tế, ghi nhận 6 điểm khác biệt (đặc biệt là `SRS-GAP-01` về quyền ghi nhận tiêm phòng của Bác sĩ) trong [`SRS-review.md`](pet-management/SRS-review.md).
 
@@ -42,12 +42,12 @@
 - Xử lý đặc thù server-rendered HTML của Flask: giữ session cookie tự động, trích xuất `csrf_token` và `petId`/`vaccPetId` động từ HTML response.
 
 ### Công việc 5 – Pytest và E2E
-- Chạy bộ kiểm thử nền tảng có sẵn (`tests/test_app.py`, `tests/test_doctor_portal.py`): **31/31 PASSED**.
+- Chạy bộ kiểm thử nền tảng có sẵn ([tests/test_app.py](../../tests/test_app.py), [tests/test_doctor_portal.py](../../tests/test_doctor_portal.py)): **31/31 PASSED**.
 - Viết và thực thi bộ kiểm thử chuyên sâu cho Luồng 2 [`test_pet_management.py`](../../tests/pet_management/test_pet_management.py): **17 PASSED, 1 FAILED** (`TC-PET-09`).
 - Viết và thực thi kịch bản End-to-End [`test_pet_management_e2e.py`](../../tests/e2e/test_pet_management_e2e.py): kiểm tra chuỗi Đăng nhập → Xem → Thêm → Sửa → Tiêm phòng → Đặt lịch → Xóa thú cưng; phát hiện lỗi `BUG-PET-02` ở bước xóa thú cưng đã có lịch hẹn.
 
 ### Công việc 6 – Newman
-- Thực thi Postman Collection bằng **Newman + Newman HTMLExtra Reporter** trên server Flask thử nghiệm (`127.0.0.1:5055` với dữ liệu seed từ `seed_demo.py`).
+- Thực thi Postman Collection bằng **Newman + Newman HTMLExtra Reporter** trên server Flask thử nghiệm (`127.0.0.1:5055` với dữ liệu seed từ [seed_demo.py](../../seed_demo.py)).
 - Kết quả: **22/22 requests, 47/47 assertions PASSED** trong 2.1s–2.5s; xuất báo cáo HTML, JSON và CLI log.
 
 ### Công việc 7 – Jenkins

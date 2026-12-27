@@ -20,7 +20,7 @@
 - **SCM:** `Git`
 - **Repository URL:** `https://github.com/FONGSOWN/KCPM.git`
 - **Branch Specifier:** `*/main`
-- **Script Path:** `jenkins/Jenkinsfile`
+- **Script Path:** [jenkins/Jenkinsfile](Jenkinsfile)
 
 ---
 
@@ -31,10 +31,10 @@
 | **Declarative: Checkout SCM** | `SUCCESS` | Checkout commit `1abd490` từ `origin/main` |
 | **Check Environment** | `SUCCESS` | Xác nhận Python 3.13.7, pip, Git, Java 21, Node, npx |
 | **Install Dependencies** | `SUCCESS` | Cài đặt `requirements.txt` |
-| **Pytest Baseline** | `SUCCESS` | **31/31 PASSED** (`junit-baseline.xml`) |
+| **Pytest Baseline** | `SUCCESS` | **31/31 PASSED** ([junit-baseline.xml](../docs/testing/evidence/jenkins/junit-baseline.xml)) |
 | **Pytest Pet Management** | `UNSTABLE` | **17 PASSED, 1 FAILED** (`TC-PET-09` / `BUG-PET-01`) |
 | **Pytest E2E** | `UNSTABLE` | **0 PASSED, 1 FAILED** (`TC-E2E-01` / `BUG-PET-02`) |
-| **Newman API Tests** | `SUCCESS` | Chạy qua `jenkins/run_newman_ci.py`: **22/22 requests, 47/47 assertions PASSED** |
-| **Declarative: Post Actions** | `SUCCESS` | Lưu JUnit XML & archive artifacts vào `docs/testing/evidence/jenkins/` |
+| **Newman API Tests** | `SUCCESS` | Chạy qua [jenkins/run_newman_ci.py](run_newman_ci.py): **22/22 requests, 47/47 assertions PASSED** |
+| **Declarative: Post Actions** | `SUCCESS` | Lưu JUnit XML & archive artifacts vào [docs/testing/evidence/jenkins/](../docs/testing/evidence/jenkins/) |
 
 - **Kết luận Build #2:** `Finished: UNSTABLE` (Duration: `144,920 ms` / ~2 phút 24 giây). Pipeline chạy trọn vẹn tất cả các stage; trạng thái `UNSTABLE` phản ánh trung thực 2 lỗi ứng dụng `BUG-PET-01` và `BUG-PET-02`.

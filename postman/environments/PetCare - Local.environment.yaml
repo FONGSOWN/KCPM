@@ -1,0 +1,15 @@
+name: PetCare - Local
+values:
+  - key: baseUrl
+    value: 'http://127.0.0.1:5000'
+    enabled: true
+  - key: username
+    value: ''
+    enabled: true
+  - key: password
+    value: ''
+    type: secret
+    enabled: true
+  - key: petId
+    value: ''
+    enabled: true

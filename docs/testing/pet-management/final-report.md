@@ -3,7 +3,7 @@
 > **Dự án:** PetCare – Hệ thống quản lý trung tâm thú y  
 > **Repository:** `https://github.com/FONGSOWN/KCPM` (Branch: `main`)  
 > **Ngày hoàn thành:** 26/12/2026  
-> **Báo cáo đóng góp cá nhân:** [`docs/testing/my-contribution.md`](../my-contribution.md)
+> **Báo cáo đóng góp cá nhân:** [docs/testing/son-contribution.md](../son-contribution.md)
 
 ---
 
@@ -18,7 +18,7 @@ Kiểm chứng toàn diện chức năng và phi chức năng của **Luồng 2 
 ## 3. Công cụ sử dụng
 - **Runtime & Backend:** Windows 11, Python 3.13.7, Flask 3.1.3, SQLite 3, Node.js v22.20.0.
 - **Automated Testing:** `pytest 8.4.2`, Postman Collection v2.1 + Newman + `newman-reporter-htmlextra`.
-- **CI/CD:** Jenkins `2.580.3 LTS` (`http://localhost:8080`), Java `21.0.8`, Pipeline Job `KCPM-Pet-Management` (`jenkins/Jenkinsfile`, `jenkins/run_newman_ci.py`).
+- **CI/CD:** Jenkins `2.580.3 LTS` (`http://localhost:8080`), Java `21.0.8`, Pipeline Job `KCPM-Pet-Management` ([jenkins/Jenkinsfile](../../../jenkins/Jenkinsfile), [jenkins/run_newman_ci.py](../../../jenkins/run_newman_ci.py)).
 
 ## 4. Các loại kiểm thử đã thực hiện
 - **Black-box Testing:** Equivalence Partitioning (đầy đủ trường / tối thiểu trường), Boundary Value Analysis (`name > 100 ký tự`, `weight = -5`, file `> 5 MB`), Negative Testing.
@@ -31,11 +31,13 @@ Kiểm chứng toàn diện chức năng và phi chức năng của **Luồng 2 
 ### 5.1 Thống kê tổng hợp
 - **Bộ 25 Test Case Luồng 2:** **23 PASS (92%)**, **2 FAIL (8% — `TC-PET-09`, `TC-E2E-01`)**, **0 NOT RUN**, **0 BLOCKED**.
 - **Pytest Baseline (31 tests nền tảng):** **31/31 PASSED**.
-- **Pytest Luồng 2 (`test_pet_management.py`):** **17 PASSED, 1 FAILED** (`TC-PET-09`).
-- **Pytest E2E (`test_pet_management_e2e.py`):** **0 PASSED, 1 FAILED** (`TC-E2E-01`).
+- **Pytest Luồng 2 ([test_pet_management.py](../../../tests/pet_management/test_pet_management.py)):** **17 PASSED, 1 FAILED** (`TC-PET-09`).
+- **Pytest E2E ([test_pet_management_e2e.py](../../../tests/e2e/test_pet_management_e2e.py)):** **0 PASSED, 1 FAILED** (`TC-E2E-01`).
 - **Newman (Postman Collection):** **22/22 requests, 47/47 assertions PASSED** (cả local và trên Jenkins Build #2).
 
 ### 5.2 Chi tiết 25 Test Case
+> **Bộ Test Case đầy đủ (kèm mục tiêu, tiền điều kiện, dữ liệu, các bước & kết quả thực tế):** [docs/testing/test-cases/pet-management.md](../test-cases/pet-management.md)
+
 | ID | Tên Test Case | Công cụ | Trạng thái | Kết quả thực tế |
 |---|---|---|---|---|
 | TC-PET-01 | Truy cập `/pets` khi chưa đăng nhập | Pytest & Newman | **PASS** | `302 Found` redirect về `/login` |
@@ -70,12 +72,12 @@ Kiểm chứng toàn diện chức năng và phi chức năng của **Luồng 2 
 3. **`SRS-GAP-01` (Trung bình):** SRS FR-15 cho phép bác sĩ ghi nhận tiêm phòng, nhưng `app.py:705` chỉ cho phép `CUSTOMER`.
 
 ## 7. Minh chứng thực tế
-- **Luồng 2 (`docs/testing/evidence/pet-management/`):**
-  - Logs & Reports: `newman-report.html`, `newman-report.json`, `newman_cli_log.txt`, `pytest_pet_e2e_log.txt`, `pytest_e2e_log.txt`.
-  - Ảnh chụp: `01-srs-review.png`, `02-test-cases.png`, `03-traceability-matrix.png`, `04-postman-collection.png`, `05-postman-environment.png`, `06-postman-execution.png`, `07-pytest-results.png`, `08-e2e-results.png`, `09-bug-reports.png`, `10-newman-results.png`.
-- **Jenkins (`docs/testing/evidence/jenkins/`):**
-  - Logs & JUnit XML: `jenkins-console-output.txt`, `junit-baseline.xml`, `junit-pet-management.xml`, `junit-e2e.xml`, `junit-newman.xml`, `newman-ci-report.html`.
-  - Ảnh chụp: `jenkins-dashboard.png`, `jenkins-build-history.png`, `jenkins-stage-view.png`, `jenkins-build-result.png`, `jenkins-console-output.png`, `newman-result.png`.
+- **Luồng 2 ([docs/testing/evidence/pet-management/](../evidence/pet-management/)):**
+  - Logs & Reports: [newman-report.html](../evidence/pet-management/newman-report.html), [newman-report.json](../evidence/pet-management/newman-report.json), [newman_cli_log.txt](../evidence/pet-management/newman_cli_log.txt), [pytest_pet_e2e_log.txt](../evidence/pet-management/pytest_pet_e2e_log.txt), [pytest_e2e_log.txt](../evidence/pet-management/pytest_e2e_log.txt).
+  - Ảnh chụp: [01-srs-review.png](../evidence/pet-management/01-srs-review.png), [02-test-cases.png](../evidence/pet-management/02-test-cases.png), [03-traceability-matrix.png](../evidence/pet-management/03-traceability-matrix.png), [04-postman-collection.png](../evidence/pet-management/04-postman-collection.png), [05-postman-environment.png](../evidence/pet-management/05-postman-environment.png), [06-postman-execution.png](../evidence/pet-management/06-postman-execution.png), [07-pytest-results.png](../evidence/pet-management/07-pytest-results.png), [08-e2e-results.png](../evidence/pet-management/08-e2e-results.png), [09-bug-reports.png](../evidence/pet-management/09-bug-reports.png), [10-newman-results.png](../evidence/pet-management/10-newman-results.png).
+- **Jenkins ([docs/testing/evidence/jenkins/](../evidence/jenkins/)):**
+  - Logs & JUnit XML: [jenkins-console-output.txt](../evidence/jenkins/jenkins-console-output.txt), [junit-baseline.xml](../evidence/jenkins/junit-baseline.xml), [junit-pet-management.xml](../evidence/jenkins/junit-pet-management.xml), [junit-e2e.xml](../evidence/jenkins/junit-e2e.xml), [junit-newman.xml](../evidence/jenkins/junit-newman.xml), [newman-ci-report.html](../evidence/jenkins/newman-ci-report.html).
+  - Ảnh chụp: [jenkins-dashboard.png](../evidence/jenkins/jenkins-dashboard.png), [jenkins-build-history.png](../evidence/jenkins/jenkins-build-history.png), [jenkins-stage-view.png](../evidence/jenkins/jenkins-stage-view.png), [jenkins-build-result.png](../evidence/jenkins/jenkins-build-result.png), [jenkins-console-output.png](../evidence/jenkins/jenkins-console-output.png), [newman-result.png](../evidence/jenkins/newman-result.png).
 
 ## 8. Kết quả Jenkins Pipeline (`KCPM-Pet-Management`)
 - **Build #2:** `Finished: UNSTABLE` (Duration: ~2m24s, commit `1abd490`).

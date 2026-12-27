@@ -29,9 +29,9 @@ Tài liệu này mô tả các yêu cầu chức năng và phi chức năng củ
 
 ### 1.4 Tài liệu tham chiếu
 
-- `README.md` — hướng dẫn cài đặt và vận hành
-- `docs/system-analysis.md` — phân tích hệ thống và ERD
-- `docs/demo-and-test-cases.md` — kịch bản demo và test case
+- [README.md](../README.md) — hướng dẫn cài đặt và vận hành
+- [docs/system-analysis.md](system-analysis.md) — phân tích hệ thống và ERD
+- [docs/demo-and-test-cases.md](demo-and-test-cases.md) — kịch bản demo và test case
 
 ---
 

@@ -3,6 +3,7 @@
 > **Dự án:** PetCare (Flask + SQLite)  
 > **Phạm vi:** `/pets`, `/pets/new`, `/pets/<id>/edit`, `/pets/<id>/delete`, `/pets/<id>/vaccinations`  
 > **Trạng thái ban đầu:** Tất cả đều là `NOT RUN` cho tới khi thực thi thực tế.
+> **Kết quả và minh chứng:** Xem từng Test Case trong [traceability-matrix.md](traceability-matrix.md), [test-report.md](test-report.md) và [final-report.md](final-report.md).
 
 ---
 

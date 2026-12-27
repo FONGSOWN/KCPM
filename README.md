@@ -4,7 +4,7 @@
 
 ## Chạy trên Windows với VS Code
 
-Mở `D:\WEBSITE_TRUNG_TAM_THU_Y_DO_AN`, mở Terminal PowerShell và chạy:
+Mở thư mục [D:\KCPM](.) trong VS Code, mở Terminal PowerShell và chạy:
 
 ```powershell
 python -m venv .venv
@@ -45,4 +45,4 @@ python seed_demo.py
 
 Script tạo (hoặc giữ nguyên) `demo_doctor` và `demo_cashier`. Admin được tạo từ `.env` trong lần khởi động đầu tiên.
 
-Xem [phân tích hệ thống](docs/system-analysis.md) và [kịch bản demo/test case](docs/demo-and-test-cases.md).
+Xem [phân tích hệ thống](docs/system-analysis.md), [kịch bản demo/test case](docs/demo-and-test-cases.md) và [báo cáo kiểm thử Luồng 2](docs/testing/pet-management/final-report.md).

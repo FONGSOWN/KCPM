@@ -7,18 +7,18 @@
 ---
 
 ## 1. Tuần trước đã thực hiện gì?
-- Khởi tạo nhánh `main`, đọc hiểu `SRS_PetCare.md`, `SAD_PetCare.md`, `WBS_PetCare.md` và mã nguồn `app.py`.
-- Tạo khung Postman Collection ban đầu (`postman/collections/PetCare - Pet Management Testing/`, commit `1c43880`).
+- Khởi tạo nhánh `main`, đọc hiểu [SRS_PetCare.md](../../SRS_PetCare.md), [SAD_PetCare.md](../../SAD_PetCare.md), [WBS_PetCare.md](../../WBS_PetCare.md) và mã nguồn [app.py](../../../app.py).
+- Tạo khung Postman Collection ban đầu ([postman/collections/PetCare - Pet Management Testing/](<../../../postman/collections/PetCare - Pet Management Testing/>), commit `1c43880`).
 
 ## 2. Tuần này thực hiện gì?
-- Rà soát chi tiết SRS đối chiếu với mã nguồn thực tế (`SRS-review.md`), lập Requirement Traceability Matrix (`traceability-matrix.md`).
+- Rà soát chi tiết SRS đối chiếu với mã nguồn thực tế ([SRS-review.md](SRS-review.md)), lập Requirement Traceability Matrix ([traceability-matrix.md](traceability-matrix.md)).
 - Thiết kế đầy đủ 25 Test Case (`TC-PET-01`..`TC-PET-24` và `TC-E2E-01`) bao gồm Positive, Negative, BVA, EP, Upload, RBAC, IDOR, CSRF và E2E.
-- Cấu hình môi trường kiểm thử tách biệt bí mật (`test-plan.md`, `PetCare-Local.postman_environment.json`).
-- Hoàn thiện Postman Collection (`PetCare-Pet-Management.postman_collection.json`, 22 requests, 47 assertions) và chạy thực tế bằng **Newman + HTMLExtra Reporter** trên server Flask thử nghiệm.
-- Viết và thực thi bộ kiểm thử tự động `tests/pet_management/test_pet_management.py` và `tests/e2e/test_pet_management_e2e.py`.
-- Nghiên cứu Postman Extensions (`postman-extensions.md`), giới hạn công nghệ (`technology-limitations.md`).
-- Cấu hình và chạy thực tế **Jenkins 2.580.3 LTS** (`http://localhost:8080`) với job **`KCPM-Pet-Management`** kết nối GitHub `main` (`jenkins/Jenkinsfile`, `jenkins/run_newman_ci.py`).
-- Thu thập đầy đủ ảnh chụp màn hình và log thực tế vào `docs/testing/evidence/pet-management/` và `docs/testing/evidence/jenkins/`, lập báo cáo đóng góp cá nhân `docs/testing/my-contribution.md`.
+- Cấu hình môi trường kiểm thử tách biệt bí mật ([test-plan.md](test-plan.md), [PetCare-Local.postman_environment.json](../../../postman/environments/PetCare-Local.postman_environment.json)).
+- Hoàn thiện Postman Collection ([PetCare-Pet-Management.postman_collection.json](../../../postman/collections/PetCare-Pet-Management.postman_collection.json), 22 requests, 47 assertions) và chạy thực tế bằng **Newman + HTMLExtra Reporter** trên server Flask thử nghiệm.
+- Viết và thực thi bộ kiểm thử tự động [tests/pet_management/test_pet_management.py](../../../tests/pet_management/test_pet_management.py) và [tests/e2e/test_pet_management_e2e.py](../../../tests/e2e/test_pet_management_e2e.py).
+- Nghiên cứu Postman Extensions ([postman-extensions.md](postman-extensions.md)), giới hạn công nghệ ([technology-limitations.md](technology-limitations.md)).
+- Cấu hình và chạy thực tế **Jenkins 2.580.3 LTS** (`http://localhost:8080`) với job **`KCPM-Pet-Management`** kết nối GitHub `main` ([jenkins/Jenkinsfile](../../../jenkins/Jenkinsfile), [jenkins/run_newman_ci.py](../../../jenkins/run_newman_ci.py)).
+- Thu thập đầy đủ ảnh chụp màn hình và log thực tế vào [docs/testing/evidence/pet-management/](../evidence/pet-management/) và [docs/testing/evidence/jenkins/](../evidence/jenkins/), lập [báo cáo đóng góp cá nhân](../son-contribution.md).
 
 ## 3. Kết quả đạt được là gì?
 - **Baseline Pytest hệ thống:** 31/31 PASSED.
@@ -28,7 +28,8 @@
 - **Jenkins Build #2 (`KCPM-Pet-Management`):** Chạy trọn vẹn 8 stages (`Checkout`, `Check Environment`, `Install Dependencies`, `Pytest Baseline` **31/31**, `Pytest Pet Management` **17/18**, `Pytest E2E` **0/1**, `Newman API Tests` **22/22**, `Post Actions`), kết quả **`UNSTABLE`** do 2 lỗi thực tế `BUG-PET-01` và `BUG-PET-02`.
 
 ## 4. Thành viên đã làm gì?
-- Phụ trách toàn bộ phần kiểm thử Luồng 2 (Pet Management): tài liệu phân tích SRS/RTM/Test Case, bộ test Pytest + E2E, Postman Collection + Newman, Jenkins CI/CD thực tế, bộ ảnh minh chứng và báo cáo cá nhân `my-contribution.md`. Không chỉnh sửa code hay tài liệu luồng của các thành viên khác.
+- Phụ trách toàn bộ phần kiểm thử Luồng 2 (Pet Management): tài liệu phân tích SRS/RTM/Test Case, bộ test Pytest + E2E, Postman Collection + Newman, Jenkins CI/CD thực tế, bộ ảnh minh chứng và báo cáo cá nhân `son-contribution.md
+`. Không chỉnh sửa code hay tài liệu luồng của các thành viên khác.
 
 ## 5. Công việc tuần tới?
 - Báo cáo 2 lỗi phát hiện (`BUG-PET-01`, `BUG-PET-02`) và điểm lệch SRS (`SRS-GAP-01`) cho thành viên phụ trách backend để sửa và re-test trên Jenkins để Pipeline chuyển sang `SUCCESS`.

@@ -2,7 +2,7 @@
 
 > **Dự án:** PetCare – Hệ thống quản lý trung tâm thú y  
 > **Phạm vi:** Luồng 2 – Quản lý thú cưng (Customer Pet Management & Vaccinations)  
-> **Tài liệu tham chiếu:** `docs/SRS_PetCare.md`, `docs/SAD_PetCare.md`, `app.py`, `templates/pets.html`, `templates/pet_form.html`, `templates/vaccinations.html`
+> **Tài liệu tham chiếu:** [docs/SRS_PetCare.md](../../SRS_PetCare.md), [docs/SAD_PetCare.md](../../SAD_PetCare.md), [app.py](../../../app.py), [templates/pets.html](../../../templates/pets.html), [templates/pet_form.html](../../../templates/pet_form.html), [templates/vaccinations.html](../../../templates/vaccinations.html)
 
 ---
 

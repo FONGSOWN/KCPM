@@ -57,7 +57,7 @@ flowchart TD
 | 1.0 | **Khởi động dự án** | | |
 | 1.1 | Xác định mục tiêu & phạm vi | Họp nhóm, xác định rõ bài toán cần giải quyết, đối tượng sử dụng, phạm vi v1.0 | Biên bản họp, Statement of Scope |
 | 1.2 | Lập kế hoạch dự án | Phân chia công việc theo WBS, ước lượng thời gian, phân công thành viên | File WBS, lịch biểu (Gantt chart) |
-| 1.3 | Thiết lập môi trường dev | Cài Python, Flask, SQLite, VS Code; tạo repo Git, cấu trúc thư mục ban đầu | Repo Git sẵn sàng, `requirements.txt`, `.env.example` |
+| 1.3 | Thiết lập môi trường dev | Cài Python, Flask, SQLite, VS Code; tạo repo Git, cấu trúc thư mục ban đầu | Repo Git sẵn sàng, [requirements.txt](../requirements.txt), [.env.example](../.env.example) |
 
 ### Pha 2 — Phân tích & Yêu cầu
 
@@ -123,8 +123,8 @@ flowchart TD
 | Mã WBS | Hạng mục công việc | Mô tả chi tiết | Đầu ra |
 |--------|-------------------|----------------|--------|
 | 5.0 | **Kiểm thử** | | |
-| 5.1 | Viết Unit Test | Viết test cho từng route bằng `pytest` với SQLite in-memory | File `tests/test_app.py` |
-| 5.2 | Integration Test | Kiểm tra luồng end-to-end: đặt lịch → khám → hóa đơn | File `tests/test_doctor_portal.py` |
+| 5.1 | Viết Unit Test | Viết test cho từng route bằng `pytest` với SQLite in-memory | File [tests/test_app.py](../tests/test_app.py) |
+| 5.2 | Integration Test | Kiểm tra luồng end-to-end: đặt lịch → khám → hóa đơn | File [tests/test_doctor_portal.py](../tests/test_doctor_portal.py) |
 | 5.3 | Test bảo mật | Kiểm tra CSRF, phân quyền 403, upload file ngoài định dạng | Báo cáo security test |
 | 5.4 | UAT & Demo | Chạy với dữ liệu seed, demo từng vai trò, ghi nhận lỗi | Biên bản UAT |
 | 5.5 | Sửa lỗi & Retest | Fix bug phát sinh trong UAT, chạy lại bộ test | Bug list + status |
@@ -134,8 +134,8 @@ flowchart TD
 | Mã WBS | Hạng mục công việc | Mô tả chi tiết | Đầu ra |
 |--------|-------------------|----------------|--------|
 | 6.0 | **Triển khai & Bàn giao** | | |
-| 6.1 | Chuẩn bị dữ liệu demo | Chạy `seed_demo.py`, tạo tài khoản demo các vai trò | DB demo sẵn sàng |
-| 6.2 | Viết tài liệu hướng dẫn | Hướng dẫn cài đặt, vận hành, hướng dẫn sử dụng từng vai trò | `README.md`, user guide |
+| 6.1 | Chuẩn bị dữ liệu demo | Chạy [seed_demo.py](../seed_demo.py), tạo tài khoản demo các vai trò | DB demo sẵn sàng |
+| 6.2 | Viết tài liệu hướng dẫn | Hướng dẫn cài đặt, vận hành, hướng dẫn sử dụng từng vai trò | [README.md](../README.md), user guide |
 | 6.3 | Viết báo cáo đồ án | Báo cáo kỹ thuật theo mẫu: giới thiệu, thiết kế, kết quả, hạn chế | File báo cáo (Word/PDF) |
 | 6.4 | Nộp đồ án | Nén project, nộp lên hệ thống; chuẩn bị slide thuyết trình | ZIP project + slide |
 | 6.5 | Thuyết trình & Bảo vệ | Demo live, trả lời câu hỏi hội đồng | Buổi bảo vệ |

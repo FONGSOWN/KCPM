@@ -1,0 +1,4 @@
+name: PetCare - Local Environment
+values:
+  - key: baseUrl
+    value: ''

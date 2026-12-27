@@ -8,7 +8,7 @@
 
 ## 1. Mục tiêu và Phạm vi kiểm thử
 
-- **Mục tiêu:** Xác minh toàn bộ chức năng CRUD thú cưng, upload ảnh, sổ tiêm phòng, phân quyền RBAC, bảo vệ CSRF, và luồng End-to-End đặt lịch cho thú cưng hoạt động đúng theo `docs/SRS_PetCare.md` và mã nguồn `app.py`.
+- **Mục tiêu:** Xác minh toàn bộ chức năng CRUD thú cưng, upload ảnh, sổ tiêm phòng, phân quyền RBAC, bảo vệ CSRF, và luồng End-to-End đặt lịch cho thú cưng hoạt động đúng theo [docs/SRS_PetCare.md](../../SRS_PetCare.md) và mã nguồn [app.py](../../../app.py).
 - **Trong phạm vi (In-scope):**
   - Routes: `/pets`, `/pets/new`, `/pets/<id>/edit`, `/pets/<id>/delete`, `/pets/<id>/vaccinations`.
   - Tương tác: `/login` (Customer), `/dat-lich` (chọn thú cưng khi đặt lịch).
@@ -24,9 +24,9 @@
 
 | Thành phần | File dùng chung (Commit lên Git) | File local / bí mật (KHÔNG commit) |
 |---|---|---|
-| Biến môi trường Flask | `.env.example` | `.env` (đã có trong `.gitignore`) |
-| Cơ sở dữ liệu test | `seed_demo.py` (tạo dữ liệu chuẩn) | `instance/petcare.db` hoặc DB tạm `tmp_path` trong `pytest` |
-| Postman Environment | `postman/environments/PetCare-Local.postman_environment.json` (để trống `username`, `password`) | Truyền qua Postman UI local hoặc tham số `--env-var` của Newman lúc chạy |
+| Biến môi trường Flask | [.env.example](../../../.env.example) | `.env` (đã có trong `.gitignore`) |
+| Cơ sở dữ liệu test | [seed_demo.py](../../../seed_demo.py) (tạo dữ liệu chuẩn) | `instance/petcare.db` hoặc DB tạm `tmp_path` trong `pytest` |
+| Postman Environment | [postman/environments/PetCare-Local.postman_environment.json](../../../postman/environments/PetCare-Local.postman_environment.json) (để trống `username`, `password`) | Truyền qua Postman UI local hoặc tham số `--env-var` của Newman lúc chạy |
 
 ### 2.2 Thông số môi trường chuẩn
 
@@ -40,7 +40,7 @@
   - Mọi `POST` yêu cầu field `csrf_token` trùng khớp `session["csrf_token"]`.
   - Postman Collection tự động trích xuất `csrf_token` từ HTML response thông qua collection-level `test` script.
 - **Tài khoản test (Test Accounts):**
-  - `CUSTOMER`: `demo_customer` (tạo bởi `seed_demo.py` với `PETCARE_DEMO_PASSWORD` từ biến môi trường local, không lưu cứng trong Git).
+  - `CUSTOMER`: `demo_customer` (tạo bởi [seed_demo.py](../../../seed_demo.py) với `PETCARE_DEMO_PASSWORD` từ biến môi trường local, không lưu cứng trong Git).
   - `DOCTOR`: `demo_doctor` (dùng để kiểm thử RBAC 403).
   - `ADMIN`: cấu hình qua `PETCARE_ADMIN_USER` / `PETCARE_ADMIN_PASSWORD` trong `.env`.
 
@@ -49,7 +49,7 @@
 ## 3. Chiến lược và Tiêu chí kiểm thử
 
 - **Công cụ sử dụng:**
-  - `pytest`: Unit test, Validation, Boundary Value, Upload file, RBAC/IDOR, E2E test (`tests/pet_management/`, `tests/e2e/`).
+  - `pytest`: Unit test, Validation, Boundary Value, Upload file, RBAC/IDOR, E2E test ([tests/pet_management/](../../../tests/pet_management/), [tests/e2e/](../../../tests/e2e/)).
   - **Postman + Newman + Newman HTML/HTMLExtra Reporter:** Kiểm thử HTTP request/response thực tế trên server Flask đang chạy.
 - **Tiêu chí đạt (Pass Criteria):**
   - Toàn bộ Test Case Positive/Negative/Security chạy thực tế và ghi nhận kết quả trung thực.
