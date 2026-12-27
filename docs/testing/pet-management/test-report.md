@@ -1,8 +1,10 @@
 # BÁO CÁO KẾT QUẢ KIỂM THỬ (TEST REPORT) – LUỒNG 2: PET MANAGEMENT
 
 > **Dự án:** PetCare – Hệ thống quản lý trung tâm thú y  
-> **Ngày cập nhật:** 2026-12-26 (Sau khi chạy Jenkins Build #2)  
-> **Môi trường:** Windows 11, Python 3.13.7, Flask 3.1.3, SQLite, Node v22.20.0, Newman + HTMLExtra Reporter, Jenkins 2.580.3 LTS
+> **Thành viên:** Dương Như Phong Sơn (**Software Verification & Testing** – Luồng 2: Pet Management)  
+> **Ngày cập nhật:** 26/12/2026 (Sau khi chạy Jenkins Build #2)  
+> **Môi trường:** Windows 11, Python 3.13.7, Flask 3.1.3, SQLite, Node v22.20.0, Newman + HTMLExtra Reporter, Jenkins 2.580.3 LTS  
+> **Bộ Test Case chi tiết:** [docs/testing/test-cases/pet-management.md](../test-cases/pet-management.md)
 
 ---
 
@@ -30,10 +32,10 @@
 
 ## 3. Minh chứng thực thi lưu trữ
 
-### 3.1 Minh chứng Luồng 2 (`docs/testing/evidence/pet-management/`)
-- Logs & Reports: `newman-report.html`, `newman-report.json`, `newman_cli_log.txt`, `pytest_pet_e2e_log.txt`, `pytest_e2e_log.txt`.
-- Ảnh chụp thực tế: `01-srs-review.png` đến `10-newman-results.png`.
+### 3.1 Minh chứng Luồng 2 ([docs/testing/evidence/pet-management/](../evidence/pet-management/))
+- Logs & Reports: [newman-report.html](../evidence/pet-management/newman-report.html), [newman-report.json](../evidence/pet-management/newman-report.json), [newman_cli_log.txt](../evidence/pet-management/newman_cli_log.txt), [pytest_pet_e2e_log.txt](../evidence/pet-management/pytest_pet_e2e_log.txt), [pytest_e2e_log.txt](../evidence/pet-management/pytest_e2e_log.txt).
+- Ảnh chụp thực tế: [01-srs-review.png](../evidence/pet-management/01-srs-review.png), [02-test-cases.png](../evidence/pet-management/02-test-cases.png), [03-traceability-matrix.png](../evidence/pet-management/03-traceability-matrix.png), [04-postman-collection.png](../evidence/pet-management/04-postman-collection.png), [05-postman-environment.png](../evidence/pet-management/05-postman-environment.png), [06-postman-execution.png](../evidence/pet-management/06-postman-execution.png), [07-pytest-results.png](../evidence/pet-management/07-pytest-results.png), [08-e2e-results.png](../evidence/pet-management/08-e2e-results.png), [09-bug-reports.png](../evidence/pet-management/09-bug-reports.png), [10-newman-results.png](../evidence/pet-management/10-newman-results.png).
 
-### 3.2 Minh chứng Jenkins (`docs/testing/evidence/jenkins/`)
-- Logs & JUnit XML: `jenkins-console-output.txt`, `junit-baseline.xml`, `junit-pet-management.xml`, `junit-e2e.xml`, `junit-newman.xml`, `newman-ci-report.html`.
-- Ảnh chụp thực tế: `jenkins-dashboard.png`, `jenkins-build-history.png`, `jenkins-stage-view.png`, `jenkins-build-result.png`, `jenkins-console-output.png`, `newman-result.png`.
+### 3.2 Minh chứng Jenkins ([docs/testing/evidence/jenkins/](../evidence/jenkins/))
+- Logs & JUnit XML: [jenkins-console-output.txt](../evidence/jenkins/jenkins-console-output.txt), [junit-baseline.xml](../evidence/jenkins/junit-baseline.xml), [junit-pet-management.xml](../evidence/jenkins/junit-pet-management.xml), [junit-e2e.xml](../evidence/jenkins/junit-e2e.xml), [junit-newman.xml](../evidence/jenkins/junit-newman.xml), [newman-ci-report.html](../evidence/jenkins/newman-ci-report.html).
+- Ảnh chụp thực tế: [jenkins-dashboard.png](../evidence/jenkins/jenkins-dashboard.png), [jenkins-build-history.png](../evidence/jenkins/jenkins-build-history.png), [jenkins-stage-view.png](../evidence/jenkins/jenkins-stage-view.png), [jenkins-build-result.png](../evidence/jenkins/jenkins-build-result.png), [jenkins-console-output.png](../evidence/jenkins/jenkins-console-output.png), [newman-result.png](../evidence/jenkins/newman-result.png).

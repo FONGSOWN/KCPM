@@ -1,9 +1,10 @@
 # BÁO CÁO TỔNG KẾT KIỂM CHỨNG PHẦN MỀM – LUỒNG 2: PET MANAGEMENT
 
 > **Dự án:** PetCare – Hệ thống quản lý trung tâm thú y  
+> **Thành viên:** Dương Như Phong Sơn (**Software Verification & Testing** – Luồng 2: Pet Management)  
 > **Repository:** `https://github.com/FONGSOWN/KCPM` (Branch: `main`)  
 > **Ngày hoàn thành:** 26/12/2026  
-> **Báo cáo đóng góp cá nhân:** [docs/testing/son-contribution.md](../son-contribution.md)
+> **Tài liệu liên quan:** [son-contribution.md](../son-contribution.md) | [weekly-report.md](weekly-report.md) | [work-log.md](work-log.md) | [SRS-review.md](SRS-review.md) | [test-plan.md](test-plan.md) | [traceability-matrix.md](traceability-matrix.md) | [test-report.md](test-report.md)
 
 ---
 

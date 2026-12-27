@@ -4,13 +4,19 @@
 
 ## 1. Thông tin chung
 
+- **Thành viên:** Dương Như Phong Sơn
+- **Ngày báo cáo:** 26/12/2026
 - **Tên dự án:** KCPM – PetCare (Hệ thống quản lý trung tâm thú y).
 - **Repository:** `https://github.com/FONGSOWN/KCPM.git` (Branch: `main`).
-- **Vai trò:** Senior Software Tester / QA & Test Automation Engineer – Phụ trách kiểm chứng phần mềm **Luồng 2 – Quản lý thú cưng (Pet Management)**.
+- **Vai trò:** Software Verification & Testing (QA & Test Automation Engineer) – Phụ trách kiểm chứng phần mềm **Luồng 2 – Quản lý thú cưng (Pet Management)** (không phụ trách phát triển toàn bộ backend).
 - **Phạm vi công việc:**
   - Các route thuộc Luồng 2 trong `app.py`: `/pets`, `/pets/new`, `/pets/<int:pet_id>/edit`, `/pets/<int:pet_id>/delete`, `/pets/<int:pet_id>/vaccinations`.
   - Tương tác xác thực & đặt lịch liên quan: `/login`, `/dat-lich`.
-  - Không can thiệp vào luồng công việc và tài liệu của 4 thành viên còn lại.
+  - Không can thiệp vào luồng công việc và tài liệu của 4 thành viên còn lại (Luồng 1, 3, 4, 5).
+- **Tiến độ theo tuần:**
+  - **Tuần 1 (12/12/2026 – Thứ Bảy):** Thành lập nhóm, thảo luận ý tưởng, mục tiêu, phạm vi dự án và cách phối hợp.
+  - **Tuần 2 (19/12/2026 – Thứ Bảy):** Nhóm nghỉ, không triển khai công việc mới.
+  - **Tuần 3 (26/12/2026 – Thứ Bảy):** Nhóm biểu quyết chia 5 luồng; Sơn nhận phụ trách Luồng 2 – Pet Management, rà soát SRS, thiết kế 25 Test Case, lập RTM, chạy Postman/Newman, Pytest + E2E và Jenkins CI/CD.
 - **Công cụ sử dụng:**
   - **Ngôn ngữ & Framework:** Python 3.13.7, Flask 3.1.3, SQLite 3.
   - **Kiểm thử tự động:** `pytest 8.4.2`, SQLite in-memory/temp DB.
@@ -28,7 +34,7 @@
 - Đối chiếu từng yêu cầu với code thực tế, ghi nhận 6 điểm khác biệt (đặc biệt là `SRS-GAP-01` về quyền ghi nhận tiêm phòng của Bác sĩ) trong [`SRS-review.md`](pet-management/SRS-review.md).
 
 ### Công việc 2 – Thiết kế Test Case
-- Thiết kế **25 Test Case** (`TC-PET-01` đến `TC-PET-24` và `TC-E2E-01`) trong [`test-cases.md`](pet-management/test-cases.md).
+- Thiết kế **25 Test Case** (`TC-PET-01` đến `TC-PET-24` và `TC-E2E-01`) trong [`test-cases.md`](pet-management/test-cases.md) và hoàn thiện bản kèm kết quả thực tế tại [`pet-management.md`](test-cases/pet-management.md).
 - Bao phủ đầy đủ các kỹ thuật: Positive Testing, Negative Testing, Boundary Value Analysis (`name > 100 ký tự`, `weight = -5`, file `> 5 MB`), Equivalence Partitioning, Validation Testing, Authentication, RBAC, IDOR và CSRF Security Testing.
 - Mỗi Test Case ghi rõ: ID, Requirement ID, Tên, Preconditions, Test Data, Test Steps, Expected Result, Actual Result, Status và Evidence.
 
@@ -107,7 +113,7 @@
 | STT | Công việc | Công cụ | Kết quả | Minh chứng |
 |---|---|---|---|---|
 | 1 | Rà soát SRS & đối chiếu source | Markdown, VS Code | Hoàn thành, ghi nhận 6 điểm lệch (`SRS-GAP-01`) | [`SRS-review.md`](pet-management/SRS-review.md), [`01-srs-review.png`](evidence/pet-management/01-srs-review.png) |
-| 2 | Thiết kế 25 Test Case | Markdown | 25 Test Case đầy đủ kỹ thuật kiểm thử | [`test-cases.md`](pet-management/test-cases.md), [`02-test-cases.png`](evidence/pet-management/02-test-cases.png) |
+| 2 | Thiết kế 25 Test Case | Markdown | 25 Test Case đầy đủ kỹ thuật kiểm thử | [`pet-management.md`](test-cases/pet-management.md), [`test-cases.md`](pet-management/test-cases.md), [`02-test-cases.png`](evidence/pet-management/02-test-cases.png) |
 | 3 | Lập Traceability Matrix (RTM) | Markdown | 100% yêu cầu Luồng 2 được ánh xạ và cập nhật | [`traceability-matrix.md`](pet-management/traceability-matrix.md), [`03-traceability-matrix.png`](evidence/pet-management/03-traceability-matrix.png) |
 | 4 | Xây dựng Postman Collection & Env | Postman v2.1 | 22 requests, 47 assertions, tách biến mật khẩu | [`PetCare-Pet-Management.postman_collection.json`](../../postman/collections/PetCare-Pet-Management.postman_collection.json), [`04-postman-collection.png`](evidence/pet-management/04-postman-collection.png) |
 | 5 | Viết & chạy Pytest + E2E | Pytest 8.4.2 | Baseline 31/31; Luồng 2: 17/18; E2E: 0/1 (phát hiện 2 bug) | [`test_pet_management.py`](../../tests/pet_management/test_pet_management.py), [`07-pytest-results.png`](evidence/pet-management/07-pytest-results.png), [`08-e2e-results.png`](evidence/pet-management/08-e2e-results.png) |
