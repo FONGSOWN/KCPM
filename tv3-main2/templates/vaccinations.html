@@ -1,0 +1,107 @@
+{% extends 'portal.html' %}
+{% block title %}Sổ tiêm phòng: {{ pet.name }} | PetCare{% endblock %}
+
+{% block portal_content %}
+<div class="page-container">
+  <div class="section-card-header mb-4">
+    <div class="header-titles">
+      <span class="eyebrow">SỔ TIÊM CHỦNG ĐIỆN TỬ</span>
+      <h1>Sổ tiêm phòng của bé {{ pet.name }}</h1>
+      <p class="text-muted">Ghi nhận và theo dõi đầy đủ các mũi vắc-xin bảo vệ sức khỏe cho thú cưng</p>
+    </div>
+    <div class="header-actions">
+      <a href="{{ url_for('pets') }}" class="btn btn-outline btn-sm">← Quay lại Thú cưng</a>
+    </div>
+  </div>
+
+  <div class="vaccination-layout-grid mb-5">
+    <!-- Form thêm mũi tiêm -->
+    <div class="vacc-form-col">
+      <div class="form-card-modern">
+        <h3>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Thêm mũi tiêm mới
+        </h3>
+        <p class="text-muted text-sm mb-3">Ghi nhận mũi vắc-xin vừa tiêm hoặc cập nhật sổ tiêm cũ.</p>
+
+        <form method="post" action="{{ url_for('vaccinations', pet_id=pet.id) }}" class="stack-form modern-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+          <div class="form-group">
+            <label>Tên vắc-xin / Mũi tiêm <span class="req-star">*</span></label>
+            <input type="text" name="vaccine_name" class="form-control" placeholder="Ví dụ: Vắc-xin 7 bệnh Vanguard, Vắc-xin Dại..." required>
+          </div>
+
+          <div class="form-group">
+            <label>Ngày tiêm chủng <span class="req-star">*</span></label>
+            <input type="date" name="vaccinated_on" value="{{ today_date }}" class="form-control" required>
+          </div>
+
+          <div class="form-group">
+            <label>Ngày hẹn tiêm nhắc lại (dự kiến)</label>
+            <input type="date" name="due_on" class="form-control">
+            <small class="text-muted">Hệ thống sẽ gửi thông báo trước ngày tiêm nhắc lại.</small>
+          </div>
+
+          <div class="form-group">
+            <label>Ghi chú phản ứng sau tiêm hoặc số lô vắc-xin</label>
+            <textarea name="note" rows="2" class="form-control" placeholder="Ví dụ: Sốt nhẹ sau tiêm, lô thuốc #A123..."></textarea>
+          </div>
+
+          <div class="form-actions mt-3">
+            <button type="submit" class="btn btn-primary btn-block">+ Lưu thông tin mũi tiêm</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Danh sách mũi tiêm đã có -->
+    <div class="vacc-list-col">
+      <div class="table-responsive">
+        <table class="data-table-modern">
+          <thead>
+            <tr>
+              <th>Loại vắc-xin</th>
+              <th>Ngày đã tiêm</th>
+              <th>Hạn tiêm nhắc lại</th>
+              <th>Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for vacc in vaccinations %}
+              <tr>
+                <td>
+                  <strong>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>{{ vacc.vaccine_name }}
+                  </strong>
+                </td>
+                <td>{{ vacc.vaccinated_on }}</td>
+                <td>
+                  {% if vacc.due_on %}
+                    <span class="due-date-pill">{{ vacc.due_on }}</span>
+                  {% else %}
+                    <span class="text-muted">—</span>
+                  {% endif %}
+                </td>
+                <td><small>{{ vacc.note or '—' }}</small></td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="4" class="text-center py-5">
+                  <div class="empty-state">
+                    <div class="empty-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+                    <h3>Bé {{ pet.name }} chưa có lịch sử tiêm phòng</h3>
+                    <p class="text-muted">Hãy thêm thông tin các mũi vắc-xin đã tiêm ở cột bên cạnh.</p>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
