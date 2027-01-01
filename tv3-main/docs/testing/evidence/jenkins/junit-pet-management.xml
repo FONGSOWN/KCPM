@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="18" time="36.009" timestamp="2026-12-26T21:42:09.661819+07:00" hostname="DuongNhuPhongSon"><testcase classname="tests.pet_management.test_pet_management" name="test_tc_pet_01_anonymous_redirected" time="0.934" /><testcase classname="tests.pet_management.test_pet_management" name="test_tc_pet_02_customer_can_view_own_pets" time="1.437" /><testcase classname="tests.pet_management.test_pet_management" name="test_tc_pet_03_doctor_forbidden_on_pets" time="2.066" /><testcase classname="tests.pet_management.test_pet_management" name="test_tc_pet_04_get_new_pet_form" time="1.848" /><testcase classname="tests.pet_management.test_pet_management" name="test_tc_pet_05_create_pet_valid_full" time="1.923" /><testcase classname="tests.pet_management.test_pet_management" name="test_tc_pet_06_create_pet_minimal_required" time="2.078" /><testcase classname="tests.pet_management.test_pet_management" name="test_tc_pet_07_create_pet_missing_required" time="2.038" /><testcase classname="tests.pet_management.test_pet_management" name="test_tc_pet_08_bva_name_over_100_chars" time="2.066" /><testcase classname="tests.pet_management.test_pet_management" name="test_tc_pet_09_bva_negative_weight_observation" time="1.823"><failure message="AssertionError: BUG-PET-01: Backend chấp nhận cân nặng âm (-5) mà không báo lỗi validation!&#10;assert 302 == 200&#10; +  where 302 = &lt;WrapperTestResponse streamed [302 FOUND]&gt;.status_code">app_ctx = (&lt;Flask 'app'&gt;, 'C:\\Windows\\Temp\\pytest-of-DUONGNHUPHONGSO$\\pytest-4\\test_tc_pet_09_bva_negative_we0\\pet_test.db', 1, 1)
+
+    def test_tc_pet_09_bva_negative_weight_observation(app_ctx):
+        """Kiểm tra hành vi thực tế khi nhập weight = -5 (ghi nhận nếu backend chưa chặn)."""
+        app, db_path, *_ = app_ctx
+        client = app.test_client()
+        login_as(client, "cust_a", "CustPass@123")
+        page = client.get("/pets/new")
+        r = client.post(
+            "/pets/new",
+            data={"csrf_token": get_csrf(page), "name": "NegWeight", "species": "Chó", "weight": "-5"},
+            follow_redirects=False,
+        )
+        # Nếu backend chưa validate weight &gt; 0, r.status_code == 302 (bug thực tế được ghi nhận).
+&gt;       assert r.status_code == 200, "BUG-PET-01: Backend chấp nhận cân nặng âm (-5) mà không báo lỗi validation!"
+E       AssertionError: BUG-PET-01: Backend chấp nhận cân nặng âm (-5) mà không báo lỗi validation!
+E       assert 302 == 200
+E        +  where 302 = &lt;WrapperTestResponse streamed [302 FOUND]&gt;.status_code
+
+tests\pet_management\test_pet_management.py:218: AssertionError</failure></testcase><testcase classname="tests.pet_management.test_pet_management" name="test_tc_pet_10_create_pet_invalid_csrf" time="2.012" /><testcase classname="tests.pet_management.test_pet_management" name="test_tc_pet_11_upload_valid_png" time="2.136" /><testcase classname="tests.pet_management.test_pet_management" name="test_tc_pet_12_upload_invalid_extension_rejected" time="2.024" /><testcase classname="tests.pet_management.test_pet_management" name="test_tc_pet_13_upload_over_5mb_rejected" time="2.073" /><testcase classname="tests.pet_management.test_pet_management" name="test_tc_pet_14_15_16_update_pet_flow" time="2.156" /><testcase classname="tests.pet_management.test_pet_management" name="test_tc_pet_17_idor_and_nonexistent_pet" time="2.010" /><testcase classname="tests.pet_management.test_pet_management" name="test_tc_pet_18_19_20_vaccinations_flow" time="2.069" /><testcase classname="tests.pet_management.test_pet_management" name="test_tc_pet_21_doctor_cannot_access_vaccinations_route" time="2.008" /><testcase classname="tests.pet_management.test_pet_management" name="test_tc_pet_22_23_24_delete_pet_flow" time="2.180" /></testsuite></testsuites>

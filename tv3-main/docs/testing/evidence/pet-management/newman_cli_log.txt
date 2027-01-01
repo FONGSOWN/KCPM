@@ -1,0 +1,143 @@
+newman
+
+PetCare - Pet Management Testing
+
+□ 00 - Setup
+└ List pets without login (expects 302)
+  GET http://127.0.0.1:5055/pets [302 FOUND, 665B, 27ms]
+  √  Anonymous user is redirected (302)
+  √  Redirect goes to /login
+
+└ Get login page
+  GET http://127.0.0.1:5055/login [200 OK, 12.57kB, 4ms]
+  √  Status code is 200
+  √  Response is an HTML page
+  √  Login form contains a CSRF token
+
+└ Login as customer
+  POST http://127.0.0.1:5055/login [302 FOUND, 593B, 98ms]
+  √  Login succeeds with 302 redirect
+  √  Redirects to an internal path (not back to /login)
+  √  Session cookie is set
+
+□ 01 - View Pets
+└ List my pets
+  GET http://127.0.0.1:5055/pets [200 OK, 16.94kB, 24ms]
+  √  Status code is 200
+  √  Response is an HTML page (not JSON)
+  √  Response time is under 2000 ms
+  √  Page body is not empty
+
+□ 02 - Create Pet
+└ Get new pet form
+  GET http://127.0.0.1:5055/pets/new [200 OK, 13.17kB, 11ms]
+  √  Status code is 200
+  √  Form contains CSRF token
+
+└ Create pet - valid data
+  POST http://127.0.0.1:5055/pets/new [302 FOUND, 699B, 9ms]
+  √  Pet created - 302 redirect
+  √  Redirects to /pets
+
+└ Verify created pet and extract petId
+  GET http://127.0.0.1:5055/pets [200 OK, 21.01kB, 8ms]
+  √  Status code is 200
+  √  Created pet Buddy appears in /pets
+  √  Extracted petId from HTML
+
+└ Create pet - missing required fields
+  POST http://127.0.0.1:5055/pets/new [200 OK, 13.64kB, 5ms]
+  √  Form is re-rendered with status 200 (not redirected)
+  √  Response is HTML
+  √  No Location header (pet not saved)
+
+└ Create pet - invalid CSRF token
+  POST http://127.0.0.1:5055/pets/new [400 BAD REQUEST, 9.4kB, 16ms]
+  √  Invalid CSRF token is rejected with 400
+
+□ 03 - Update Pet
+└ Get edit pet form
+  GET http://127.0.0.1:5055/pets/3/edit [200 OK, 13.24kB, 5ms]
+  √  Status code is 200
+  √  Form contains CSRF token
+
+└ Update pet - valid data
+  POST http://127.0.0.1:5055/pets/3/edit [302 FOUND, 699B, 9ms]
+  √  Pet updated - 302 redirect
+  √  Redirects to /pets
+
+└ Verify updated pet
+  GET http://127.0.0.1:5055/pets [200 OK, 21.04kB, 6ms]
+  √  Status code is 200
+  √  Updated pet name Buddy Updated appears in /pets
+
+└ Update pet - missing name
+  POST http://127.0.0.1:5055/pets/3/edit [200 OK, 13.75kB, 4ms]
+  √  Form re-rendered with status 200
+  √  No Location header
+
+└ Edit non-existent pet
+  GET http://127.0.0.1:5055/pets/999999/edit [404 NOT FOUND, 9.41kB, 5ms]
+  √  Non-existent pet returns 404
+
+□ 04 - Delete Pet
+└ Delete pet - invalid CSRF token
+  POST http://127.0.0.1:5055/pets/3/delete [400 BAD REQUEST, 9.4kB, 4ms]
+  √  Invalid CSRF token rejected with 400
+
+└ Delete non-existent pet
+  POST http://127.0.0.1:5055/pets/999999/delete [404 NOT FOUND, 9.41kB, 5ms]
+  √  Non-existent pet returns 404
+
+└ Delete pet - valid
+  POST http://127.0.0.1:5055/pets/3/delete [302 FOUND, 697B, 9ms]
+  √  Pet deleted - 302 redirect
+  √  Redirects to /pets
+
+└ Verify deleted pet removed
+  GET http://127.0.0.1:5055/pets [200 OK, 17.42kB, 5ms]
+  √  Status code is 200
+  √  Deleted pet Buddy Updated no longer appears in /pets
+
+□ 05 - Vaccinations
+└ List vaccinations
+  GET http://127.0.0.1:5055/pets/2/vaccinations [200 OK, 12.72kB, 17ms]
+  √  Status code is 200
+  √  Response is HTML
+  √  Page has a CSRF token for the add form
+
+└ Add vaccination - valid
+  POST http://127.0.0.1:5055/pets/2/vaccinations [302 FOUND, 736B, 11ms]
+  √  Vaccination added - 302 redirect
+  √  Redirects back to the vaccinations page
+
+└ Verify vaccination added
+  GET http://127.0.0.1:5055/pets/2/vaccinations [200 OK, 13.16kB, 7ms]
+  √  Status code is 200
+  √  Added vaccine Rabies appears in list
+
+└ Add vaccination - missing fields
+  POST http://127.0.0.1:5055/pets/2/vaccinations [200 OK, 13.17kB, 6ms]
+  √  Page re-rendered with status 200
+  √  No redirect (record not saved)
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               22 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               44 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               47 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 2.1s                                      │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 216.27kB (approx)                        │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 13ms [min: 4ms, max: 98ms, s.d.: 19ms] │
+└───────────────────────────────────────────────────────────────┘
+

@@ -1,0 +1,19 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/pets/:petId/delete'
+order: 1000
+pathVariables:
+  - key: petId
+    value: '{{petId}}'
+settings:
+  followRedirects: false
+body:
+  type: urlencoded
+  content:
+    - key: csrf_token
+      value: invalid-token
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Invalid CSRF token is rejected with 400', () => pm.response.to.have.status(400));

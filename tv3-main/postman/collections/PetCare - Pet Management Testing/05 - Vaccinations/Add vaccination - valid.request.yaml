@@ -1,0 +1,30 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/pets/:petId/vaccinations'
+order: 2000
+pathVariables:
+  - key: petId
+    value: '{{vaccPetId}}'
+settings:
+  followRedirects: false
+body:
+  type: urlencoded
+  content:
+    - key: csrf_token
+      value: '{{csrfToken}}'
+    - key: vaccine_name
+      value: Rabies
+    - key: vaccinated_on
+      value: '2026-01-15'
+    - key: due_on
+      value: '2027-01-15'
+    - key: note
+      value: Added via Postman
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Vaccination added - 302 redirect', () => pm.response.to.have.status(302));
+      pm.test('Redirects back to the vaccinations page', () => {
+        pm.expect(pm.response.headers.get('Location')).to.include('/vaccinations');
+      });

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="PetCare" tests="26" time="0.740">
+  <testsuite name="Appointment / Setup A: trang dang ky" id="7952ec50-4b42-41a4-b969-f8de58b70c52" timestamp="2026-12-31T14:43:44.265Z" tests="2" failures="0" errors="0" time="0.083">
+    <testcase name="Status 200" time="0.083" classname="AppointmentSetupATrangDangKy"/>
+    <testcase name="Co CSRF token" time="0.083" classname="AppointmentSetupATrangDangKy"/>
+  </testsuite>
+  <testsuite name="Appointment / Setup A: dang ky" id="af2582eb-d2c9-4082-8cef-38c582739559" timestamp="2026-12-31T14:43:44.265Z" tests="1" failures="0" errors="0" time="0.108">
+    <testcase name="Status 302" time="0.108" classname="AppointmentSetupADangKy"/>
+  </testsuite>
+  <testsuite name="Appointment / Setup A: trang dang nhap" id="716eef32-9f00-4f0c-bd7c-7b490f0e9f15" timestamp="2026-12-31T14:43:44.265Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="Status 200" time="0.014" classname="AppointmentSetupATrangDangNhap"/>
+    <testcase name="Co CSRF token" time="0.014" classname="AppointmentSetupATrangDangNhap"/>
+  </testsuite>
+  <testsuite name="Appointment / Setup A: dang nhap" id="d62648bb-49be-486a-bd8d-c723c5199907" timestamp="2026-12-31T14:43:44.265Z" tests="1" failures="0" errors="0" time="0.077">
+    <testcase name="Status 302" time="0.077" classname="AppointmentSetupADangNhap"/>
+  </testsuite>
+  <testsuite name="Appointment / Setup A: form thu cung" id="6e628f15-1f81-44c0-99fc-b4a3b2b16dbe" timestamp="2026-12-31T14:43:44.265Z" tests="2" failures="0" errors="0" time="0.029">
+    <testcase name="Status 200" time="0.029" classname="AppointmentSetupAFormThuCung"/>
+    <testcase name="Co CSRF token" time="0.029" classname="AppointmentSetupAFormThuCung"/>
+  </testsuite>
+  <testsuite name="Appointment / Setup A: them thu cung" id="8d4bcf45-2615-4e58-b9c2-f5626854016c" timestamp="2026-12-31T14:43:44.265Z" tests="1" failures="0" errors="0" time="0.009">
+    <testcase name="Status 302" time="0.009" classname="AppointmentSetupAThemThuCung"/>
+  </testsuite>
+  <testsuite name="Appointment / Setup: trang dat lich" id="b50b353a-1770-4eba-b510-e25e5dc20d37" timestamp="2026-12-31T14:43:44.265Z" tests="2" failures="0" errors="0" time="0.022">
+    <testcase name="Status 200" time="0.022" classname="AppointmentSetupTrangDatLich"/>
+    <testcase name="Co CSRF token" time="0.022" classname="AppointmentSetupTrangDatLich"/>
+  </testsuite>
+  <testsuite name="Appointment / TC-APT-002 Xem gio trong" id="116a4ebb-95d3-49cb-9ce0-26cff5dfcea0" timestamp="2026-12-31T14:43:44.265Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Status 200" time="0.006" classname="AppointmentTcApt002XemGioTrong"/>
+    <testcase name="Con gio trong" time="0.006" classname="AppointmentTcApt002XemGioTrong"/>
+  </testsuite>
+  <testsuite name="Appointment / TC-APT-007 Ngay qua khu" id="865bb2e5-af8c-4421-b67b-509c195367e0" timestamp="2026-12-31T14:43:44.265Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="Status 200" time="0.011" classname="AppointmentTcApt007NgayQuaKhu"/>
+    <testcase name="Co thong bao: Ngày khám phải từ hôm nay" time="0.011" classname="AppointmentTcApt007NgayQuaKhu"/>
+  </testsuite>
+  <testsuite name="Appointment / TC-APT-001 Dat lich hop le" id="a2a57549-cfda-423b-9c4c-5bfc1a082d1b" timestamp="2026-12-31T14:43:44.265Z" tests="3" failures="0" errors="0" time="0.028">
+    <testcase name="Status 200" time="0.028" classname="AppointmentTcApt001DatLichHopLe"/>
+    <testcase name="Co thong bao: Đặt lịch thành công" time="0.028" classname="AppointmentTcApt001DatLichHopLe"/>
+    <testcase name="Lich hien trong lich su" time="0.028" classname="AppointmentTcApt001DatLichHopLe"/>
+  </testsuite>
+  <testsuite name="Appointment / TC-APT-021 Trung lich" id="78884a96-886a-470a-ad01-9d3970841815" timestamp="2026-12-31T14:43:44.265Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="Status 200" time="0.008" classname="AppointmentTcApt021TrungLich"/>
+    <testcase name="Co thong bao: không còn trống" time="0.008" classname="AppointmentTcApt021TrungLich"/>
+  </testsuite>
+  <testsuite name="Appointment / Setup: dang xuat A" id="502b0281-bd40-45ae-bb8d-32716c11e352" timestamp="2026-12-31T14:43:44.265Z" tests="1" failures="0" errors="0" time="0.008">
+    <testcase name="Status 302" time="0.008" classname="AppointmentSetupDangXuatA"/>
+  </testsuite>
+  <testsuite name="Appointment / Setup B: trang dang ky" id="0396b461-c199-4e9d-8c4a-322d3db54145" timestamp="2026-12-31T14:43:44.265Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status 200" time="0.004" classname="AppointmentSetupBTrangDangKy"/>
+    <testcase name="Co CSRF token" time="0.004" classname="AppointmentSetupBTrangDangKy"/>
+  </testsuite>
+  <testsuite name="Appointment / Setup B: dang ky" id="ba5f5b73-a133-457b-8f4e-e2b8a30c43c1" timestamp="2026-12-31T14:43:44.265Z" tests="1" failures="0" errors="0" time="0.091">
+    <testcase name="Status 302" time="0.091" classname="AppointmentSetupBDangKy"/>
+  </testsuite>
+  <testsuite name="Appointment / Setup B: trang dang nhap" id="92703c76-81ba-4175-b0ac-152ae9843ab4" timestamp="2026-12-31T14:43:44.265Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 200" time="0.003" classname="AppointmentSetupBTrangDangNhap"/>
+    <testcase name="Co CSRF token" time="0.003" classname="AppointmentSetupBTrangDangNhap"/>
+  </testsuite>
+  <testsuite name="Appointment / Setup B: dang nhap" id="1bc6ab87-5dcd-4527-8957-189d85a63cb8" timestamp="2026-12-31T14:43:44.265Z" tests="1" failures="0" errors="0" time="0.091">
+    <testcase name="Status 302" time="0.091" classname="AppointmentSetupBDangNhap"/>
+  </testsuite>
+  <testsuite name="Appointment / Setup B: form thu cung" id="1198c40f-2d3b-4816-ab41-300d23653010" timestamp="2026-12-31T14:43:44.265Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status 200" time="0.004" classname="AppointmentSetupBFormThuCung"/>
+    <testcase name="Co CSRF token" time="0.004" classname="AppointmentSetupBFormThuCung"/>
+  </testsuite>
+  <testsuite name="Appointment / Setup B: them thu cung" id="51476b97-8d04-4b74-b912-6bb37541173d" timestamp="2026-12-31T14:43:44.265Z" tests="1" failures="0" errors="0" time="0.005">
+    <testcase name="Status 302" time="0.005" classname="AppointmentSetupBThemThuCung"/>
+  </testsuite>
+  <testsuite name="Appointment / TC-APT-027 B huy lich cua A" id="f8435adb-8267-44f0-959e-5867d8b474b8" timestamp="2026-12-31T14:43:44.265Z" tests="1" failures="0" errors="0" time="0.007">
+    <testcase name="Status 403" time="0.007" classname="AppointmentTcApt027BHuyLichCuaA"/>
+  </testsuite>
+  <testsuite name="Appointment / Setup: dang xuat B" id="cba31514-08ba-40f7-988c-b8db4a859fa9" timestamp="2026-12-31T14:43:44.265Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="Status 302" time="0.004" classname="AppointmentSetupDangXuatB"/>
+  </testsuite>
+  <testsuite name="Appointment / Setup A: lay token" id="ad75a113-e6a9-44ee-bb4d-5d0efb19567c" timestamp="2026-12-31T14:43:44.265Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="Co CSRF token" time="0.004" classname="AppointmentSetupALayToken"/>
+  </testsuite>
+  <testsuite name="Appointment / Setup A: dang nhap lai" id="36baf3c3-2449-498e-9063-70eac7709003" timestamp="2026-12-31T14:43:44.265Z" tests="1" failures="0" errors="0" time="0.096">
+    <testcase name="Status 302" time="0.096" classname="AppointmentSetupADangNhapLai"/>
+  </testsuite>
+  <testsuite name="Appointment / Setup A: trang lich hen" id="e2541772-9999-4b9f-aa93-a2a2cec5625c" timestamp="2026-12-31T14:43:44.265Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Status 200" time="0.005" classname="AppointmentSetupATrangLichHen"/>
+    <testcase name="Co CSRF token" time="0.005" classname="AppointmentSetupATrangLichHen"/>
+  </testsuite>
+  <testsuite name="Appointment / TC-APT-005 Huy lich" id="bf5aa510-f41d-46cf-b618-532bc1519747" timestamp="2026-12-31T14:43:44.265Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Status 200" time="0.010" classname="AppointmentTcApt005HuyLich"/>
+    <testcase name="Co thong bao: Đã hủy lịch hẹn thành công" time="0.010" classname="AppointmentTcApt005HuyLich"/>
+  </testsuite>
+  <testsuite name="Appointment / Setup: trang dat lich (FR-21)" id="459e4136-6e3a-4722-9c9e-a71142e31d52" timestamp="2026-12-31T14:43:44.265Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Status 200" time="0.005" classname="AppointmentSetupTrangDatLichFr21"/>
+    <testcase name="Co CSRF token" time="0.005" classname="AppointmentSetupTrangDatLichFr21"/>
+  </testsuite>
+  <testsuite name="Appointment / TC-APT-015 Khong bac si, gio 23:45" id="350d563c-07b9-472f-b52b-2e8a9e2f3c0a" timestamp="2026-12-31T14:43:44.265Z" tests="2" failures="1" errors="0" time="0.008">
+    <testcase name="Status 200" time="0.008" classname="AppointmentTcApt015KhongBacSiGio2345"/>
+    <testcase name="Phai tu choi gio ngoai khung kham" time="0.008" classname="AppointmentTcApt015KhongBacSiGio2345">
+      <failure type="AssertionFailure" message="expected '&lt;!doctype html>\n&lt;html lang=&quot;vi&quot;>\n\n…' to not include 'Đặt lịch thành công'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: ada4220a-e33b-44f9-9133-01b94086379a.]]>
+        <![CDATA[Collection name: PetCare.]]>
+        <![CDATA[Request name: Appointment / TC-APT-015 Khong bac si, gio 23:45.]]>
+        <![CDATA[Test description: Phai tu choi gio ngoai khung kham.]]>
+        <![CDATA[Error message: expected '<!doctype html>\n<html lang="vi">\n\n…' to not include 'Đặt lịch thành công'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected '<!doctype html>\n<html lang="vi">\n\n…' to not include 'Đặt lịch thành công'
+   at Object.eval sandbox-script.js:2:26).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

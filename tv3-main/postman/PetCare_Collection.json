@@ -1,0 +1,1010 @@
+{
+ "info": {
+  "name": "PetCare",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://127.0.0.1:5056"
+  },
+  {
+   "key": "testPassword",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "Appointment",
+   "item": [
+    {
+     "name": "Setup A: trang dang ky",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": "{{baseUrl}}/register"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "const m = pm.response.text().match(/name=\"csrf_token\" value=\"([^\"]+)\"/);",
+         "pm.test('Co CSRF token', () => pm.expect(m).to.not.be.null);",
+         "if (m) pm.collectionVariables.set('csrf', m[1]);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Setup A: dang ky",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": "{{baseUrl}}/register",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}",
+         "type": "text"
+        },
+        {
+         "key": "full_name",
+         "value": "{{userA}}",
+         "type": "text"
+        },
+        {
+         "key": "username",
+         "value": "{{userA}}",
+         "type": "text"
+        },
+        {
+         "key": "email",
+         "value": "{{userA}}@example.com",
+         "type": "text"
+        },
+        {
+         "key": "phone",
+         "value": "0900000000",
+         "type": "text"
+        },
+        {
+         "key": "password",
+         "value": "{{testPassword}}",
+         "type": "text"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 302', () => pm.response.to.have.status(302));"
+        ]
+       }
+      },
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.collectionVariables.set('userA', 'apta' + Date.now());"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Setup A: trang dang nhap",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": "{{baseUrl}}/login"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "const m = pm.response.text().match(/name=\"csrf_token\" value=\"([^\"]+)\"/);",
+         "pm.test('Co CSRF token', () => pm.expect(m).to.not.be.null);",
+         "if (m) pm.collectionVariables.set('csrf', m[1]);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Setup A: dang nhap",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": "{{baseUrl}}/login",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}",
+         "type": "text"
+        },
+        {
+         "key": "username",
+         "value": "{{userA}}",
+         "type": "text"
+        },
+        {
+         "key": "password",
+         "value": "{{testPassword}}",
+         "type": "text"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 302', () => pm.response.to.have.status(302));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Setup A: form thu cung",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": "{{baseUrl}}/pets/new"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "const m = pm.response.text().match(/name=\"csrf_token\" value=\"([^\"]+)\"/);",
+         "pm.test('Co CSRF token', () => pm.expect(m).to.not.be.null);",
+         "if (m) pm.collectionVariables.set('csrf', m[1]);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Setup A: them thu cung",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": "{{baseUrl}}/pets/new",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}",
+         "type": "text"
+        },
+        {
+         "key": "name",
+         "value": "petA",
+         "type": "text"
+        },
+        {
+         "key": "species",
+         "value": "Cho",
+         "type": "text"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 302', () => pm.response.to.have.status(302));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Setup: trang dat lich",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": "{{baseUrl}}/dat-lich"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "const m = pm.response.text().match(/name=\"csrf_token\" value=\"([^\"]+)\"/);",
+         "pm.test('Co CSRF token', () => pm.expect(m).to.not.be.null);",
+         "if (m) pm.collectionVariables.set('csrf', m[1]);",
+         "const $ = require('cheerio').load(pm.response.text());",
+         "const first = (s) => $(s + ' option').map((i, e) => $(e).attr('value')).get().filter(v => /^\\d+$/.test(v))[0];",
+         "pm.collectionVariables.set('petId', first('#petSelect'));",
+         "pm.collectionVariables.set('doctorId', first('#doctorId'));",
+         "pm.collectionVariables.set('serviceId', first('#serviceSelect'));",
+         "const d = new Date(Date.now() + (3 + Math.floor(Math.random() * 20)) * 86400000);",
+         "pm.collectionVariables.set('day', d.toISOString().slice(0, 10));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "TC-APT-002 Xem gio trong",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": "{{baseUrl}}/api/slots?doctor_id={{doctorId}}&date={{day}}"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "const s = pm.response.json().slots;",
+         "pm.test('Con gio trong', () => pm.expect(s).to.be.an('array').that.is.not.empty);",
+         "pm.collectionVariables.set('slot', s[0]);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "TC-APT-007 Ngay qua khu",
+     "protocolProfileBehavior": {
+      "followRedirects": true
+     },
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": "{{baseUrl}}/dat-lich",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}",
+         "type": "text"
+        },
+        {
+         "key": "pet_id",
+         "value": "{{petId}}",
+         "type": "text"
+        },
+        {
+         "key": "doctor_id",
+         "value": "{{doctorId}}",
+         "type": "text"
+        },
+        {
+         "key": "service_id",
+         "value": "{{serviceId}}",
+         "type": "text"
+        },
+        {
+         "key": "appointment_date",
+         "value": "2020-01-01",
+         "type": "text"
+        },
+        {
+         "key": "time_slot",
+         "value": "{{slot}}",
+         "type": "text"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.test('Co thong bao: Ngày khám phải từ hôm nay', () => pm.expect(pm.response.text()).to.include('Ngày khám phải từ hôm nay'));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "TC-APT-001 Dat lich hop le",
+     "protocolProfileBehavior": {
+      "followRedirects": true
+     },
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": "{{baseUrl}}/dat-lich",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}",
+         "type": "text"
+        },
+        {
+         "key": "pet_id",
+         "value": "{{petId}}",
+         "type": "text"
+        },
+        {
+         "key": "doctor_id",
+         "value": "{{doctorId}}",
+         "type": "text"
+        },
+        {
+         "key": "service_id",
+         "value": "{{serviceId}}",
+         "type": "text"
+        },
+        {
+         "key": "appointment_date",
+         "value": "{{day}}",
+         "type": "text"
+        },
+        {
+         "key": "time_slot",
+         "value": "{{slot}}",
+         "type": "text"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.test('Co thong bao: Đặt lịch thành công', () => pm.expect(pm.response.text()).to.include('Đặt lịch thành công'));",
+         "const m = pm.response.text().match(/appointments\\/(\\d+)\\/cancel/);",
+         "pm.test('Lich hien trong lich su', () => pm.expect(m).to.not.be.null);",
+         "if (m) pm.collectionVariables.set('appointmentId', m[1]);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "TC-APT-021 Trung lich",
+     "protocolProfileBehavior": {
+      "followRedirects": true
+     },
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": "{{baseUrl}}/dat-lich",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}",
+         "type": "text"
+        },
+        {
+         "key": "pet_id",
+         "value": "{{petId}}",
+         "type": "text"
+        },
+        {
+         "key": "doctor_id",
+         "value": "{{doctorId}}",
+         "type": "text"
+        },
+        {
+         "key": "service_id",
+         "value": "{{serviceId}}",
+         "type": "text"
+        },
+        {
+         "key": "appointment_date",
+         "value": "{{day}}",
+         "type": "text"
+        },
+        {
+         "key": "time_slot",
+         "value": "{{slot}}",
+         "type": "text"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.test('Co thong bao: không còn trống', () => pm.expect(pm.response.text()).to.include('không còn trống'));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Setup: dang xuat A",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": "{{baseUrl}}/logout",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}",
+         "type": "text"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 302', () => pm.response.to.have.status(302));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Setup B: trang dang ky",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": "{{baseUrl}}/register"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "const m = pm.response.text().match(/name=\"csrf_token\" value=\"([^\"]+)\"/);",
+         "pm.test('Co CSRF token', () => pm.expect(m).to.not.be.null);",
+         "if (m) pm.collectionVariables.set('csrf', m[1]);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Setup B: dang ky",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": "{{baseUrl}}/register",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}",
+         "type": "text"
+        },
+        {
+         "key": "full_name",
+         "value": "{{userB}}",
+         "type": "text"
+        },
+        {
+         "key": "username",
+         "value": "{{userB}}",
+         "type": "text"
+        },
+        {
+         "key": "email",
+         "value": "{{userB}}@example.com",
+         "type": "text"
+        },
+        {
+         "key": "phone",
+         "value": "0900000000",
+         "type": "text"
+        },
+        {
+         "key": "password",
+         "value": "{{testPassword}}",
+         "type": "text"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 302', () => pm.response.to.have.status(302));"
+        ]
+       }
+      },
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.collectionVariables.set('userB', 'aptb' + Date.now());"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Setup B: trang dang nhap",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": "{{baseUrl}}/login"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "const m = pm.response.text().match(/name=\"csrf_token\" value=\"([^\"]+)\"/);",
+         "pm.test('Co CSRF token', () => pm.expect(m).to.not.be.null);",
+         "if (m) pm.collectionVariables.set('csrf', m[1]);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Setup B: dang nhap",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": "{{baseUrl}}/login",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}",
+         "type": "text"
+        },
+        {
+         "key": "username",
+         "value": "{{userB}}",
+         "type": "text"
+        },
+        {
+         "key": "password",
+         "value": "{{testPassword}}",
+         "type": "text"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 302', () => pm.response.to.have.status(302));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Setup B: form thu cung",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": "{{baseUrl}}/pets/new"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "const m = pm.response.text().match(/name=\"csrf_token\" value=\"([^\"]+)\"/);",
+         "pm.test('Co CSRF token', () => pm.expect(m).to.not.be.null);",
+         "if (m) pm.collectionVariables.set('csrf', m[1]);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Setup B: them thu cung",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": "{{baseUrl}}/pets/new",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}",
+         "type": "text"
+        },
+        {
+         "key": "name",
+         "value": "petB",
+         "type": "text"
+        },
+        {
+         "key": "species",
+         "value": "Cho",
+         "type": "text"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 302', () => pm.response.to.have.status(302));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "TC-APT-027 B huy lich cua A",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": "{{baseUrl}}/appointments/{{appointmentId}}/cancel",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}",
+         "type": "text"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 403', () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Setup: dang xuat B",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": "{{baseUrl}}/logout",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}",
+         "type": "text"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 302', () => pm.response.to.have.status(302));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Setup A: lay token",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": "{{baseUrl}}/login"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const m = pm.response.text().match(/name=\"csrf_token\" value=\"([^\"]+)\"/);",
+         "pm.test('Co CSRF token', () => pm.expect(m).to.not.be.null);",
+         "if (m) pm.collectionVariables.set('csrf', m[1]);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Setup A: dang nhap lai",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": "{{baseUrl}}/login",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}",
+         "type": "text"
+        },
+        {
+         "key": "username",
+         "value": "{{userA}}",
+         "type": "text"
+        },
+        {
+         "key": "password",
+         "value": "{{testPassword}}",
+         "type": "text"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 302', () => pm.response.to.have.status(302));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Setup A: trang lich hen",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": "{{baseUrl}}/appointments"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "const m = pm.response.text().match(/name=\"csrf_token\" value=\"([^\"]+)\"/);",
+         "pm.test('Co CSRF token', () => pm.expect(m).to.not.be.null);",
+         "if (m) pm.collectionVariables.set('csrf', m[1]);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "TC-APT-005 Huy lich",
+     "protocolProfileBehavior": {
+      "followRedirects": true
+     },
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": "{{baseUrl}}/appointments/{{appointmentId}}/cancel",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}",
+         "type": "text"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.test('Co thong bao: Đã hủy lịch hẹn thành công', () => pm.expect(pm.response.text()).to.include('Đã hủy lịch hẹn thành công'));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Setup: trang dat lich (FR-21)",
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": "{{baseUrl}}/dat-lich"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "const m = pm.response.text().match(/name=\"csrf_token\" value=\"([^\"]+)\"/);",
+         "pm.test('Co CSRF token', () => pm.expect(m).to.not.be.null);",
+         "if (m) pm.collectionVariables.set('csrf', m[1]);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "TC-APT-015 Khong bac si, gio 23:45",
+     "protocolProfileBehavior": {
+      "followRedirects": true
+     },
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": "{{baseUrl}}/dat-lich",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}",
+         "type": "text"
+        },
+        {
+         "key": "pet_id",
+         "value": "{{petId}}",
+         "type": "text"
+        },
+        {
+         "key": "doctor_id",
+         "value": "",
+         "type": "text"
+        },
+        {
+         "key": "service_id",
+         "value": "{{serviceId}}",
+         "type": "text"
+        },
+        {
+         "key": "appointment_date",
+         "value": "{{day}}",
+         "type": "text"
+        },
+        {
+         "key": "time_slot",
+         "value": "23:45",
+         "type": "text"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.test('Phai tu choi gio ngoai khung kham', () => pm.expect(pm.response.text()).to.not.include('Đặt lịch thành công'));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

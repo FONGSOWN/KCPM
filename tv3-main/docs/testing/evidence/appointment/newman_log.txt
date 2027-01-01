@@ -1,0 +1,186 @@
+npm warn deprecated har-validator@5.1.5: this library is no longer supported
+npm warn deprecated uuid@3.4.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated @faker-js/faker@5.5.3: Please update to a newer version.
+newman
+
+PetCare
+
+❏ Appointment
+↳ Setup A: trang dang ky
+  GET http://127.0.0.1:5056/register 127.0.0.1 - - [31/Dec/2026 05:46:33] "GET /register HTTP/1.1" 200 -
+[200 OK, 4.4kB, 36ms]
+  ✓  Status 200
+  ✓  Co CSRF token
+
+↳ Setup A: dang ky
+  POST http://127.0.0.1:5056/register 127.0.0.1 - - [31/Dec/2026 05:46:33] "POST /register HTTP/1.1" 302 -
+[302 FOUND, 712B, 86ms]
+  ✓  Status 302
+
+↳ Setup A: trang dang nhap
+  GET http://127.0.0.1:5056/login 127.0.0.1 - - [31/Dec/2026 05:46:33] "GET /login HTTP/1.1" 200 -
+[200 OK, 12.58kB, 9ms]
+  ✓  Status 200
+  ✓  Co CSRF token
+
+↳ Setup A: dang nhap
+  POST http://127.0.0.1:5056/login 127.0.0.1 - - [31/Dec/2026 05:46:33] "POST /login HTTP/1.1" 302 -
+[302 FOUND, 591B, 92ms]
+  ✓  Status 302
+
+↳ Setup A: form thu cung
+  GET http://127.0.0.1:5056/pets/new 127.0.0.1 - - [31/Dec/2026 05:46:33] "GET /pets/new HTTP/1.1" 200 -
+[200 OK, 13.06kB, 26ms]
+  ✓  Status 200
+  ✓  Co CSRF token
+
+↳ Setup A: them thu cung
+  POST http://127.0.0.1:5056/pets/new 127.0.0.1 - - [31/Dec/2026 05:46:33] "POST /pets/new HTTP/1.1" 302 -
+[302 FOUND, 697B, 6ms]
+  ✓  Status 302
+
+↳ Setup: trang dat lich
+  GET http://127.0.0.1:5056/dat-lich 127.0.0.1 - - [31/Dec/2026 05:46:33] "GET /dat-lich HTTP/1.1" 200 -
+[200 OK, 20.62kB, 18ms]
+  ✓  Status 200
+  ✓  Co CSRF token
+
+↳ TC-APT-002 Xem gio trong
+  GET http://127.0.0.1:5056/api/slots?doctor_id=3&date=2027-01-18 127.0.0.1 - - [31/Dec/2026 05:46:33] "GET /api/slots?doctor_id=3&date=2027-01-18 HTTP/1.1" 200 -
+[200 OK, 225B, 5ms]
+  ✓  Status 200
+  ✓  Con gio trong
+
+↳ TC-APT-007 Ngay qua khu
+  POST http://127.0.0.1:5056/dat-lich 127.0.0.1 - - [31/Dec/2026 05:46:33] "POST /dat-lich HTTP/1.1" 302 -
+127.0.0.1 - - [31/Dec/2026 05:46:33] "GET /dat-lich HTTP/1.1" 200 -
+[200 OK, 20.62kB, 11ms]
+  ✓  Status 200
+  ✓  Co thong bao: Ngày khám phải từ hôm nay
+
+↳ TC-APT-001 Dat lich hop le
+  POST http://127.0.0.1:5056/dat-lich 127.0.0.1 - - [31/Dec/2026 05:46:33] "POST /dat-lich HTTP/1.1" 302 -
+127.0.0.1 - - [31/Dec/2026 05:46:33] "GET /my-appointments HTTP/1.1" 200 -
+[200 OK, 22.78kB, 18ms]
+  ✓  Status 200
+  ✓  Co thong bao: Đặt lịch thành công
+  ✓  Lich hien trong lich su
+
+↳ TC-APT-021 Trung lich
+  POST http://127.0.0.1:5056/dat-lich 127.0.0.1 - - [31/Dec/2026 05:46:33] "POST /dat-lich HTTP/1.1" 302 -
+127.0.0.1 - - [31/Dec/2026 05:46:33] "GET /dat-lich HTTP/1.1" 200 -
+[200 OK, 20.69kB, 6ms]
+  ✓  Status 200
+  ✓  Co thong bao: không còn trống
+
+↳ Setup: dang xuat A
+  POST http://127.0.0.1:5056/logout 127.0.0.1 - - [31/Dec/2026 05:46:33] "POST /logout HTTP/1.1" 302 -
+[302 FOUND, 628B, 7ms]
+  ✓  Status 302
+
+↳ Setup B: trang dang ky
+  GET http://127.0.0.1:5056/register 127.0.0.1 - - [31/Dec/2026 05:46:33] "GET /register HTTP/1.1" 200 -
+[200 OK, 4.7kB, 3ms]
+  ✓  Status 200
+  ✓  Co CSRF token
+
+↳ Setup B: dang ky
+  POST http://127.0.0.1:5056/register 127.0.0.1 - - [31/Dec/2026 05:46:33] "POST /register HTTP/1.1" 302 -
+[302 FOUND, 715B, 83ms]
+  ✓  Status 302
+
+↳ Setup B: trang dang nhap
+  GET http://127.0.0.1:5056/login 127.0.0.1 - - [31/Dec/2026 05:46:34] "GET /login HTTP/1.1" 200 -
+[200 OK, 12.58kB, 4ms]
+  ✓  Status 200
+  ✓  Co CSRF token
+
+↳ Setup B: dang nhap
+  POST http://127.0.0.1:5056/login 127.0.0.1 - - [31/Dec/2026 05:46:34] "POST /login HTTP/1.1" 302 -
+[302 FOUND, 591B, 97ms]
+  ✓  Status 302
+
+↳ Setup B: form thu cung
+  GET http://127.0.0.1:5056/pets/new 127.0.0.1 - - [31/Dec/2026 05:46:34] "GET /pets/new HTTP/1.1" 200 -
+[200 OK, 13.06kB, 4ms]
+  ✓  Status 200
+  ✓  Co CSRF token
+
+↳ Setup B: them thu cung
+  POST http://127.0.0.1:5056/pets/new 127.0.0.1 - - [31/Dec/2026 05:46:34] "POST /pets/new HTTP/1.1" 302 -
+[302 FOUND, 696B, 7ms]
+  ✓  Status 302
+
+↳ TC-APT-027 B huy lich cua A
+  POST http://127.0.0.1:5056/appointments/1/cancel 127.0.0.1 - - [31/Dec/2026 05:46:34] "POST /appointments/1/cancel HTTP/1.1" 403 -
+[403 FORBIDDEN, 10.43kB, 7ms]
+  ✓  Status 403
+
+↳ Setup: dang xuat B
+  POST http://127.0.0.1:5056/logout 127.0.0.1 - - [31/Dec/2026 05:46:34] "POST /logout HTTP/1.1" 302 -
+[302 FOUND, 628B, 4ms]
+  ✓  Status 302
+
+↳ Setup A: lay token
+  GET http://127.0.0.1:5056/login 127.0.0.1 - - [31/Dec/2026 05:46:34] "GET /login HTTP/1.1" 200 -
+[200 OK, 12.57kB, 3ms]
+  ✓  Co CSRF token
+
+↳ Setup A: dang nhap lai
+  POST http://127.0.0.1:5056/login 127.0.0.1 - - [31/Dec/2026 05:46:34] "POST /login HTTP/1.1" 302 -
+[302 FOUND, 591B, 87ms]
+  ✓  Status 302
+
+↳ Setup A: trang lich hen
+  GET http://127.0.0.1:5056/appointments 127.0.0.1 - - [31/Dec/2026 05:46:34] "GET /appointments HTTP/1.1" 200 -
+[200 OK, 22.25kB, 3ms]
+  ✓  Status 200
+  ✓  Co CSRF token
+
+↳ TC-APT-005 Huy lich
+  POST http://127.0.0.1:5056/appointments/1/cancel 127.0.0.1 - - [31/Dec/2026 05:46:34] "POST /appointments/1/cancel HTTP/1.1" 302 -
+127.0.0.1 - - [31/Dec/2026 05:46:34] "GET /my-appointments HTTP/1.1" 200 -
+[200 OK, 20.96kB, 10ms]
+  ✓  Status 200
+  ✓  Co thong bao: Đã hủy lịch hẹn thành công
+
+↳ Setup: trang dat lich (FR-21)
+  GET http://127.0.0.1:5056/dat-lich 127.0.0.1 - - [31/Dec/2026 05:46:34] "GET /dat-lich HTTP/1.1" 200 -
+[200 OK, 19.85kB, 4ms]
+  ✓  Status 200
+  ✓  Co CSRF token
+
+↳ TC-APT-015 Khong bac si, gio 23:45
+  POST http://127.0.0.1:5056/dat-lich 127.0.0.1 - - [31/Dec/2026 05:46:34] "POST /dat-lich HTTP/1.1" 302 -
+127.0.0.1 - - [31/Dec/2026 05:46:34] "GET /my-appointments HTTP/1.1" 200 -
+[200 OK, 24.33kB, 9ms]
+  ✓  Status 200
+  1. Phai tu choi gio ngoai khung kham
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               26 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               26 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                2 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               42 │                1 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 1196ms                                    │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 252.36kB (approx)                        │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 24ms [min: 3ms, max: 97ms, s.d.: 32ms] │
+└───────────────────────────────────────────────────────────────┘
+
+  #  failure         detail                                                                                 
+                                                                                                            
+ 1.  AssertionError  Phai tu choi gio ngoai khung kham                                                      
+                     expected '<!doctype html>\n<html lang="vi">\n\n…' to not include 'Đặt lịch thành công' 
+                     at assertion:1 in test-script                                                          
+                     inside "Appointment / TC-APT-015 Khong bac si, gio 23:45"                              

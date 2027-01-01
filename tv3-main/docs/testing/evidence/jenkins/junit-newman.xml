@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="PetCare - Pet Management Testing" tests="22" time="0.459">
+  <testsuite name="00 - Setup / List pets without login (expects 302)" id="a1ff7bbf-276d-4906-a3b3-16a0d9418f0b" timestamp="2026-12-26T14:43:15.116Z" tests="2" failures="0" errors="0" time="0.028">
+    <testcase name="Anonymous user is redirected (302)" time="0.028" classname="00SetupListPetsWithoutLoginExpects302"/>
+    <testcase name="Redirect goes to /login" time="0.028" classname="00SetupListPetsWithoutLoginExpects302"/>
+  </testsuite>
+  <testsuite name="00 - Setup / Get login page" id="24de5c76-959b-4480-b9ad-e0b682ad343a" timestamp="2026-12-26T14:43:15.116Z" tests="3" failures="0" errors="0" time="0.006">
+    <testcase name="Status code is 200" time="0.006" classname="00SetupGetLoginPage"/>
+    <testcase name="Response is an HTML page" time="0.006" classname="00SetupGetLoginPage"/>
+    <testcase name="Login form contains a CSRF token" time="0.006" classname="00SetupGetLoginPage"/>
+  </testsuite>
+  <testsuite name="00 - Setup / Login as customer" id="8b391195-0f0b-4967-9826-c220ecb8bbac" timestamp="2026-12-26T14:43:15.116Z" tests="3" failures="0" errors="0" time="0.165">
+    <testcase name="Login succeeds with 302 redirect" time="0.165" classname="00SetupLoginAsCustomer"/>
+    <testcase name="Redirects to an internal path (not back to /login)" time="0.165" classname="00SetupLoginAsCustomer"/>
+    <testcase name="Session cookie is set" time="0.165" classname="00SetupLoginAsCustomer"/>
+  </testsuite>
+  <testsuite name="01 - View Pets / List my pets" id="045cad77-48d4-4160-89dc-ff3876b6276d" timestamp="2026-12-26T14:43:15.116Z" tests="4" failures="0" errors="0" time="0.058">
+    <testcase name="Status code is 200" time="0.058" classname="01ViewPetsListMyPets"/>
+    <testcase name="Response is an HTML page (not JSON)" time="0.058" classname="01ViewPetsListMyPets"/>
+    <testcase name="Response time is under 2000 ms" time="0.058" classname="01ViewPetsListMyPets"/>
+    <testcase name="Page body is not empty" time="0.058" classname="01ViewPetsListMyPets"/>
+  </testsuite>
+  <testsuite name="02 - Create Pet / Get new pet form" id="ab2d759b-16c2-4d91-a9b8-f8c113a1c11b" timestamp="2026-12-26T14:43:15.116Z" tests="2" failures="0" errors="0" time="0.016">
+    <testcase name="Status code is 200" time="0.016" classname="02CreatePetGetNewPetForm"/>
+    <testcase name="Form contains CSRF token" time="0.016" classname="02CreatePetGetNewPetForm"/>
+  </testsuite>
+  <testsuite name="02 - Create Pet / Create pet - valid data" id="c34c0619-ec99-4c92-8e3a-c8a99124ce42" timestamp="2026-12-26T14:43:15.116Z" tests="2" failures="0" errors="0" time="0.017">
+    <testcase name="Pet created - 302 redirect" time="0.017" classname="02CreatePetCreatePetValidData"/>
+    <testcase name="Redirects to /pets" time="0.017" classname="02CreatePetCreatePetValidData"/>
+  </testsuite>
+  <testsuite name="02 - Create Pet / Verify created pet and extract petId" id="9a921f00-cda3-44db-8051-2369211a7bbc" timestamp="2026-12-26T14:43:15.116Z" tests="3" failures="0" errors="0" time="0.010">
+    <testcase name="Status code is 200" time="0.010" classname="02CreatePetVerifyCreatedPetAndExtractPetId"/>
+    <testcase name="Created pet Buddy appears in /pets" time="0.010" classname="02CreatePetVerifyCreatedPetAndExtractPetId"/>
+    <testcase name="Extracted petId from HTML" time="0.010" classname="02CreatePetVerifyCreatedPetAndExtractPetId"/>
+  </testsuite>
+  <testsuite name="02 - Create Pet / Create pet - missing required fields" id="2757e956-b62c-4d0f-a557-798b1f0b5f42" timestamp="2026-12-26T14:43:15.116Z" tests="3" failures="0" errors="0" time="0.008">
+    <testcase name="Form is re-rendered with status 200 (not redirected)" time="0.008" classname="02CreatePetCreatePetMissingRequiredFields"/>
+    <testcase name="Response is HTML" time="0.008" classname="02CreatePetCreatePetMissingRequiredFields"/>
+    <testcase name="No Location header (pet not saved)" time="0.008" classname="02CreatePetCreatePetMissingRequiredFields"/>
+  </testsuite>
+  <testsuite name="02 - Create Pet / Create pet - invalid CSRF token" id="30c55bb8-d189-48e8-9163-911a26219c82" timestamp="2026-12-26T14:43:15.116Z" tests="1" failures="0" errors="0" time="0.025">
+    <testcase name="Invalid CSRF token is rejected with 400" time="0.025" classname="02CreatePetCreatePetInvalidCsrfToken"/>
+  </testsuite>
+  <testsuite name="03 - Update Pet / Get edit pet form" id="c6c34a74-2b39-4369-ae99-f888e7ef6248" timestamp="2026-12-26T14:43:15.116Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="Status code is 200" time="0.008" classname="03UpdatePetGetEditPetForm"/>
+    <testcase name="Form contains CSRF token" time="0.008" classname="03UpdatePetGetEditPetForm"/>
+  </testsuite>
+  <testsuite name="03 - Update Pet / Update pet - valid data" id="bc514bb1-0201-4810-a093-0ffa4a8894ce" timestamp="2026-12-26T14:43:15.116Z" tests="2" failures="0" errors="0" time="0.015">
+    <testcase name="Pet updated - 302 redirect" time="0.015" classname="03UpdatePetUpdatePetValidData"/>
+    <testcase name="Redirects to /pets" time="0.015" classname="03UpdatePetUpdatePetValidData"/>
+  </testsuite>
+  <testsuite name="03 - Update Pet / Verify updated pet" id="106378d3-8fbe-47f8-8c03-053e19016e0c" timestamp="2026-12-26T14:43:15.116Z" tests="2" failures="0" errors="0" time="0.007">
+    <testcase name="Status code is 200" time="0.007" classname="03UpdatePetVerifyUpdatedPet"/>
+    <testcase name="Updated pet name Buddy Updated appears in /pets" time="0.007" classname="03UpdatePetVerifyUpdatedPet"/>
+  </testsuite>
+  <testsuite name="03 - Update Pet / Update pet - missing name" id="8a6ec896-acd2-4e75-b071-86afdb5f7c27" timestamp="2026-12-26T14:43:15.116Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="Form re-rendered with status 200" time="0.009" classname="03UpdatePetUpdatePetMissingName"/>
+    <testcase name="No Location header" time="0.009" classname="03UpdatePetUpdatePetMissingName"/>
+  </testsuite>
+  <testsuite name="03 - Update Pet / Edit non-existent pet" id="ef251786-fc53-43f1-b722-eab76cda7d30" timestamp="2026-12-26T14:43:15.116Z" tests="1" failures="0" errors="0" time="0.007">
+    <testcase name="Non-existent pet returns 404" time="0.007" classname="03UpdatePetEditNonExistentPet"/>
+  </testsuite>
+  <testsuite name="04 - Delete Pet / Delete pet - invalid CSRF token" id="b98da195-5013-4fd7-bf6c-41ccfabaa861" timestamp="2026-12-26T14:43:15.116Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="Invalid CSRF token rejected with 400" time="0.006" classname="04DeletePetDeletePetInvalidCsrfToken"/>
+  </testsuite>
+  <testsuite name="04 - Delete Pet / Delete non-existent pet" id="beaa8229-be00-4a80-886d-b5ad72e29958" timestamp="2026-12-26T14:43:15.116Z" tests="1" failures="0" errors="0" time="0.008">
+    <testcase name="Non-existent pet returns 404" time="0.008" classname="04DeletePetDeleteNonExistentPet"/>
+  </testsuite>
+  <testsuite name="04 - Delete Pet / Delete pet - valid" id="52bdcb54-8556-46dd-92ef-3c2e9d84d9e8" timestamp="2026-12-26T14:43:15.116Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="Pet deleted - 302 redirect" time="0.014" classname="04DeletePetDeletePetValid"/>
+    <testcase name="Redirects to /pets" time="0.014" classname="04DeletePetDeletePetValid"/>
+  </testsuite>
+  <testsuite name="04 - Delete Pet / Verify deleted pet removed" id="fe5d3106-d552-4810-b487-523f7d7dc560" timestamp="2026-12-26T14:43:15.116Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Status code is 200" time="0.010" classname="04DeletePetVerifyDeletedPetRemoved"/>
+    <testcase name="Deleted pet Buddy Updated no longer appears in /pets" time="0.010" classname="04DeletePetVerifyDeletedPetRemoved"/>
+  </testsuite>
+  <testsuite name="05 - Vaccinations / List vaccinations" id="55cce9b2-dcc3-4540-bf7e-898af5363d15" timestamp="2026-12-26T14:43:15.116Z" tests="3" failures="0" errors="0" time="0.011">
+    <testcase name="Status code is 200" time="0.011" classname="05VaccinationsListVaccinations"/>
+    <testcase name="Response is HTML" time="0.011" classname="05VaccinationsListVaccinations"/>
+    <testcase name="Page has a CSRF token for the add form" time="0.011" classname="05VaccinationsListVaccinations"/>
+  </testsuite>
+  <testsuite name="05 - Vaccinations / Add vaccination - valid" id="825a20f2-9d36-4004-abe1-bda87b975f32" timestamp="2026-12-26T14:43:15.116Z" tests="2" failures="0" errors="0" time="0.013">
+    <testcase name="Vaccination added - 302 redirect" time="0.013" classname="05VaccinationsAddVaccinationValid"/>
+    <testcase name="Redirects back to the vaccinations page" time="0.013" classname="05VaccinationsAddVaccinationValid"/>
+  </testsuite>
+  <testsuite name="05 - Vaccinations / Verify vaccination added" id="47d655ff-b4e4-4767-b947-382ae41e026f" timestamp="2026-12-26T14:43:15.116Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="Status code is 200" time="0.009" classname="05VaccinationsVerifyVaccinationAdded"/>
+    <testcase name="Added vaccine Rabies appears in list" time="0.009" classname="05VaccinationsVerifyVaccinationAdded"/>
+  </testsuite>
+  <testsuite name="05 - Vaccinations / Add vaccination - missing fields" id="72ca1a28-12bd-44c7-8da9-aaa772d04c0c" timestamp="2026-12-26T14:43:15.116Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="Page re-rendered with status 200" time="0.009" classname="05VaccinationsAddVaccinationMissingFields"/>
+    <testcase name="No redirect (record not saved)" time="0.009" classname="05VaccinationsAddVaccinationMissingFields"/>
+  </testsuite>
+</testsuites>

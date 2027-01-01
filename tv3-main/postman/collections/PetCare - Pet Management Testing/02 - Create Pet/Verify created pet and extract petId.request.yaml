@@ -1,0 +1,24 @@
+$kind: http-request
+name: Verify created pet and extract petId
+method: GET
+url: '{{baseUrl}}/pets'
+order: 2500
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is 200', () => pm.response.to.have.status(200));
+      const body = pm.response.text() || '';
+      pm.test('Newly created pet Buddy appears in list', () => {
+        pm.expect(body).to.include('Buddy');
+      });
+      const m = body.match(/\/pets\/(\d+)\/edit/);
+      pm.test('Extracted petId from HTML', () => {
+        pm.expect(m).to.not.be.null;
+      });
+      if (m) {
+        pm.collectionVariables.set('petId', m[1]);
+        if (!pm.collectionVariables.get('vaccPetId')) {
+          pm.collectionVariables.set('vaccPetId', m[1]);
+        }
+      }

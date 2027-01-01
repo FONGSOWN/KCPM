@@ -1,0 +1,12 @@
+$kind: http-request
+method: GET
+url: '{{baseUrl}}/pets/:petId/edit'
+order: 4000
+pathVariables:
+  - key: petId
+    value: '999999'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Unknown or not-owned pet returns 404', () => pm.response.to.have.status(404));

@@ -1,0 +1,37 @@
+$kind: http-request
+name: Update pet - valid data
+method: POST
+url: '{{baseUrl}}/pets/:petId/edit'
+order: 2000
+pathVariables:
+  - key: petId
+    value: '{{petId}}'
+settings:
+  followRedirects: false
+body:
+  type: urlencoded
+  content:
+    - key: csrf_token
+      value: '{{csrfToken}}'
+    - key: name
+      value: Buddy Updated
+    - key: species
+      value: Dog
+    - key: breed
+      value: Golden Retriever
+    - key: birth_date
+      value: '2022-05-10'
+    - key: gender
+      value: Male
+    - key: weight
+      value: '13.2'
+    - key: medical_history
+      value: Updated via Postman
+    - key: allergies
+      value: None
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Pet updated - 302 redirect', () => pm.response.to.have.status(302));
+      pm.test('Redirects to /pets', () => pm.expect(pm.response.headers.get('Location')).to.match(/\/pets\/?$/));

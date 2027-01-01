@@ -1,0 +1,106 @@
+pipeline {
+    agent any
+
+    environment {
+        FLASK_APP = 'app.py'
+        PETCARE_SECRET_KEY = 'ci-test-secret-key-not-for-prod'
+        PETCARE_DEMO_PASSWORD = 'CiDemoPass@123'
+        TEST_PORT = '5055'
+        BASE_URL = 'http://127.0.0.1:5055'
+        // Fallback Python path when Jenkins service runs as LocalSystem without User PATH
+        PYTHON_BIN = 'C:\\Users\\LOQ\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Check Environment') {
+            steps {
+                powershell '''
+                    $ErrorActionPreference = "Stop"
+                    if (Get-Command python -ErrorAction SilentlyContinue) {
+                        $script:py = "python"
+                    } elseif (Test-Path $env:PYTHON_BIN) {
+                        $script:py = $env:PYTHON_BIN
+                    } else {
+                        throw "Python not found in PATH or PYTHON_BIN"
+                    }
+                    Write-Host "Using Python: $script:py"
+                    & $script:py --version
+                    & $script:py -m pip --version
+                    git --version
+                    java -version
+                    node --version
+                    npx --version
+                '''
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                powershell '''
+                    $py = if (Get-Command python -ErrorAction SilentlyContinue) { "python" } else { $env:PYTHON_BIN }
+                    & $py -m pip install -r requirements.txt
+                '''
+            }
+        }
+
+        stage('Pytest Baseline') {
+            steps {
+                powershell '''
+                    $py = if (Get-Command python -ErrorAction SilentlyContinue) { "python" } else { $env:PYTHON_BIN }
+                    New-Item -ItemType Directory -Force -Path "docs/testing/evidence/jenkins" | Out-Null
+                    & $py -m pytest tests/test_app.py tests/test_doctor_portal.py --junitxml=docs/testing/evidence/jenkins/junit-baseline.xml -v
+                    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                '''
+            }
+        }
+
+        stage('Pytest Pet Management') {
+            steps {
+                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                    powershell '''
+                        $py = if (Get-Command python -ErrorAction SilentlyContinue) { "python" } else { $env:PYTHON_BIN }
+                        & $py -m pytest tests/pet_management/ --junitxml=docs/testing/evidence/jenkins/junit-pet-management.xml -v
+                        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                    '''
+                }
+            }
+        }
+
+        stage('Pytest E2E') {
+            steps {
+                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                    powershell '''
+                        $py = if (Get-Command python -ErrorAction SilentlyContinue) { "python" } else { $env:PYTHON_BIN }
+                        & $py -m pytest tests/e2e/ --junitxml=docs/testing/evidence/jenkins/junit-e2e.xml -v
+                        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                    '''
+                }
+            }
+        }
+
+        stage('Newman API Tests') {
+            steps {
+                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                    powershell '''
+                        $py = if (Get-Command python -ErrorAction SilentlyContinue) { "python" } else { $env:PYTHON_BIN }
+                        & $py jenkins/run_newman_ci.py
+                        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            junit allowEmptyResults: true, testResults: 'docs/testing/evidence/jenkins/junit-*.xml'
+            archiveArtifacts artifacts: 'docs/testing/evidence/jenkins/*', allowEmptyArchive: true
+        }
+    }
+}

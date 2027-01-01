@@ -1,0 +1,21 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/pets/:petId/delete'
+order: 3000
+description: Permanently deletes the pet whose id is in {{petId}}. Run last, after the other folders.
+pathVariables:
+  - key: petId
+    value: '{{petId}}'
+settings:
+  followRedirects: false
+body:
+  type: urlencoded
+  content:
+    - key: csrf_token
+      value: '{{csrfToken}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Pet deleted - 302 redirect', () => pm.response.to.have.status(302));
+      pm.test('Redirects to /pets', () => pm.expect(pm.response.headers.get('Location')).to.match(/\/pets\/?$/));

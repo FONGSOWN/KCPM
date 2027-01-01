@@ -1,0 +1,35 @@
+$kind: http-request
+name: Create pet - valid data
+method: POST
+url: '{{baseUrl}}/pets/new'
+order: 2000
+description: Form fields come from app.py pet_form(). Required - name, species. Optional - breed, birth_date, gender, weight, medical_history, allergies, image (file).
+settings:
+  followRedirects: false
+body:
+  type: urlencoded
+  content:
+    - key: csrf_token
+      value: '{{csrfToken}}'
+    - key: name
+      value: Buddy
+    - key: species
+      value: Dog
+    - key: breed
+      value: Golden Retriever
+    - key: birth_date
+      value: '2022-05-10'
+    - key: gender
+      value: Male
+    - key: weight
+      value: '12.5'
+    - key: medical_history
+      value: None
+    - key: allergies
+      value: None
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Pet created - 302 redirect', () => pm.response.to.have.status(302));
+      pm.test('Redirects to /pets', () => pm.expect(pm.response.headers.get('Location')).to.match(/\/pets\/?$/));
