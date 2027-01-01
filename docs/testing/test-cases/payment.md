@@ -3,7 +3,7 @@
 > Dự án: PetCare (Flask + SQLite)
 > Phạm vi: `/cashier`, `/cashier/invoices/new/<id>`, `/invoices/<id>/print`, `/admin` (doanh thu)
 > Yêu cầu SRS liên quan: FR-40, FR-41, FR-42, FR-43, FR-44, FR-45, FR-52, NFR-02
-> Tổng kết: **12 Test Case** | PASS: 0 | FAIL: 0 | BLOCKED: 0 | Chưa chạy: 12
+> Tổng kết: **12 Test Case** | PASS: 4 | FAIL: 0 | BLOCKED: 0 | Chưa chạy: 8
 
 ---
 
@@ -15,13 +15,16 @@
 - **Mục tiêu:** Lập hóa đơn đúng khi lịch đã hoàn thành.
 - **Requirement ID:** FR-41, FR-42
 - **Loại test:** Positive Testing
-- **Tiền điều kiện:** Lịch A ở trạng thái Đã hoàn thành, chưa có hóa đơn. Đăng nhập `demo_cashier`.
+- **Tiền điều kiện:** Lịch A (lịch số 7) ở trạng thái Đã hoàn thành, chưa có hóa đơn. Đăng nhập `cashier`.
 - **Dữ liệu kiểm thử:** Thuốc `50000`; hạng mục "Băng gạc" `20000`; phương thức Tiền mặt.
 - **Các bước thực hiện:**
   1. Mở `/cashier/invoices/new/<id lịch A>`.
   2. Nhập thuốc và hạng mục, chọn Tiền mặt.
   3. Bấm Lập hóa đơn.
 - **Kết quả mong đợi:** Chuyển sang trang in hóa đơn. Tổng tiền = giá dịch vụ + 50000 + 20000.
+- **Kết quả thực tế:** POST trả về 302, Location có id hóa đơn 4.
+- **Trạng thái:** PASSED
+- **Minh chứng:** [TC-PAY-01.png](../evidence/payment/TC-PAY-01.png)
 
 ### TC-PAY-02: Không lập hóa đơn khi lịch chưa hoàn thành
 
@@ -29,7 +32,7 @@
 - **Mục tiêu:** Chặn lập hóa đơn cho lịch chưa khám xong.
 - **Requirement ID:** FR-41
 - **Loại test:** Negative Testing
-- **Tiền điều kiện:** Lịch C ở trạng thái Đã xác nhận. Đăng nhập `demo_cashier`.
+- **Tiền điều kiện:** Lịch C ở trạng thái Đã xác nhận. Đăng nhập `cashier`.
 - **Dữ liệu kiểm thử:** Không cần.
 - **Các bước thực hiện:**
   1. Mở `/cashier/invoices/new/<id lịch C>`.
@@ -41,11 +44,14 @@
 - **Mục tiêu:** Mỗi lịch chỉ có một hóa đơn.
 - **Requirement ID:** FR-41
 - **Loại test:** Negative Testing (Duplicate)
-- **Tiền điều kiện:** Lịch A đã có hóa đơn từ TC-PAY-01.
+- **Tiền điều kiện:** Lịch A đã có hóa đơn từ TC-PAY-01. Đăng nhập `cashier`.
 - **Dữ liệu kiểm thử:** Dữ liệu bất kỳ hợp lệ.
 - **Các bước thực hiện:**
   1. Mở lại `/cashier/invoices/new/<id lịch A>` và gửi form.
 - **Kết quả mong đợi:** HTTP 400, không tạo thêm hóa đơn.
+- **Kết quả thực tế:** Gửi lại form cho lịch A trả về 400.
+- **Trạng thái:** PASSED
+- **Minh chứng:** [TC-PAY-03.png](../evidence/payment/TC-PAY-03.png)
 
 ### TC-PAY-04: Nhiều hạng mục phụ phí
 
@@ -111,7 +117,7 @@
 - **Mục tiêu:** Trang in hiển thị đủ thông tin.
 - **Requirement ID:** FR-44
 - **Loại test:** Positive Testing
-- **Tiền điều kiện:** Hóa đơn của TC-PAY-01 đã tồn tại. Đăng nhập `demo_cashier`.
+- **Tiền điều kiện:** Hóa đơn của TC-PAY-01 đã tồn tại. Đăng nhập `cashier`.
 - **Dữ liệu kiểm thử:** `/invoices/<id>/print`.
 - **Các bước thực hiện:**
   1. Mở trang in.
@@ -123,11 +129,14 @@
 - **Mục tiêu:** Khách hàng xem được hóa đơn thuộc về mình.
 - **Requirement ID:** FR-45, NFR-02
 - **Loại test:** Authorization (Positive)
-- **Tiền điều kiện:** Hóa đơn của lịch A thuộc `demo_customer`. Đăng nhập `demo_customer`.
-- **Dữ liệu kiểm thử:** `/invoices/<id>/print`.
+- **Tiền điều kiện:** Hóa đơn INV-4 (của lịch A) thuộc tài khoản `nahn`. Đăng nhập `nahn`.
+- **Dữ liệu kiểm thử:** `/invoices/4/print`.
 - **Các bước thực hiện:**
-  1. Mở trang in hóa đơn của lịch A.
+  1. Mở trang in hóa đơn INV-4.
 - **Kết quả mong đợi:** HTTP 200, hiển thị hóa đơn.
+- **Kết quả thực tế:** GET trang in trả về 200 khi đăng nhập bằng chủ hóa đơn.
+- **Trạng thái:** PASSED
+- **Minh chứng:** [TC-PAY-09.png](../evidence/payment/TC-PAY-09.png)
 
 ### TC-PAY-10: Khách xem hóa đơn của người khác (IDOR)
 
@@ -135,12 +144,15 @@
 - **Mục tiêu:** Chặn khách hàng xem hóa đơn của khách khác.
 - **Requirement ID:** NFR-02, FR-45
 - **Loại test:** Security / Authorization (IDOR)
-- **Tiền điều kiện:** Có một khách hàng khác (đăng ký mới tại `/register`) và hóa đơn thuộc về người này. Đăng nhập khách hàng còn lại.
-- **Dữ liệu kiểm thử:** Gọi `/invoices/<id hóa đơn của người khác>/print`.
+- **Tiền điều kiện:** Hóa đơn INV-4 thuộc tài khoản `nahn`. Đăng nhập `demo_customer` (không phải chủ hóa đơn).
+- **Dữ liệu kiểm thử:** `/invoices/4/print`.
 - **Các bước thực hiện:**
   1. Đăng nhập khách hàng không sở hữu hóa đơn.
   2. Mở trang in hóa đơn đó.
 - **Kết quả mong đợi:** HTTP 403.
+- **Kết quả thực tế:** GET trang in trả về 403 khi đăng nhập bằng khách không sở hữu.
+- **Trạng thái:** PASSED
+- **Minh chứng:** [TC-PAY-10.png](../evidence/payment/TC-PAY-10.png)
 
 ---
 
@@ -170,3 +182,6 @@
   1. Ghi lại con số "Tổng doanh thu thu y tế" trên dashboard.
   2. Cộng tổng các hóa đơn trong danh sách của thu ngân.
 - **Kết quả mong đợi:** Hai con số bằng nhau.
+
+---
+
