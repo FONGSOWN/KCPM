@@ -1,0 +1,288 @@
+{
+ "info": {
+  "name": "PetCare",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "Medical",
+   "item": [
+    {
+     "name": "01 Lấy token đăng nhập",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/doctor/login"
+     },
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 200', () => pm.response.to.have.status(200));",
+         "const m = pm.response.text().match(/name=\"csrf_token\" value=\"([^\"]+)\"/);",
+         "if (m) pm.environment.set('csrf', m[1]);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "02 Đăng nhập bác sĩ",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/doctor/login",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}"
+        },
+        {
+         "key": "username",
+         "value": "demo_doctor"
+        },
+        {
+         "key": "password",
+         "value": "{{doctorPassword}}"
+        }
+       ]
+      }
+     },
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 302', () => pm.response.to.have.status(302));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "03 Mở trang khám",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/doctor/exams/{{appointmentId}}"
+     },
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 200', () => pm.response.to.have.status(200));",
+         "const m = pm.response.text().match(/name=\"csrf_token\" value=\"([^\"]+)\"/);",
+         "if (m) pm.environment.set('csrf', m[1]);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "04 TC-MED-010 POST thiếu CSRF",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/doctor/exams/{{appointmentId}}",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "diagnosis",
+         "value": "x"
+        }
+       ]
+      }
+     },
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 400', () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "05 TC-MED-006 Thiếu chẩn đoán",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/doctor/exams/{{appointmentId2}}",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}"
+        },
+        {
+         "key": "symptoms",
+         "value": "Bo an 2 ngay"
+        },
+        {
+         "key": "diagnosis",
+         "value": ""
+        },
+        {
+         "key": "prescription",
+         "value": "Men tieu hoa 5 ngay"
+        },
+        {
+         "key": "temperature",
+         "value": "38.5"
+        },
+        {
+         "key": "weight",
+         "value": "12"
+        },
+        {
+         "key": "heart_rate",
+         "value": "100"
+        },
+        {
+         "key": "follow_up_date",
+         "value": "2027-01-08"
+        }
+       ]
+      }
+     },
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('server tu choi, khong redirect', () => pm.expect(pm.response.code).to.not.eql(302));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "06 Đăng xuất",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/logout",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}"
+        }
+       ]
+      }
+     },
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 302', () => pm.response.to.have.status(302));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "07 Lấy token mới",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/login"
+     },
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 200', () => pm.response.to.have.status(200));",
+         "const m = pm.response.text().match(/name=\"csrf_token\" value=\"([^\"]+)\"/);",
+         "if (m) pm.environment.set('csrf', m[1]);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "08 Đăng nhập khách hàng",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/login",
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "csrf_token",
+         "value": "{{csrf}}"
+        },
+        {
+         "key": "username",
+         "value": "demo_customer"
+        },
+        {
+         "key": "password",
+         "value": "{{customerPassword}}"
+        }
+       ]
+      }
+     },
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 302', () => pm.response.to.have.status(302));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "09 TC-MED-009 Khách mở trang khám",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/doctor/exams/{{appointmentId}}"
+     },
+     "protocolProfileBehavior": {
+      "followRedirects": false
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 403', () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
