@@ -37,7 +37,9 @@
 
 ### Tuần 3 (26/12/2026 – Thứ Bảy): Phân chia luồng & triển khai kiểm chứng Luồng 2
 - **Công việc đã thực hiện:**
-  - Nhóm biểu quyết phân chia dự án thành 5 luồng chức năng; Dương Như Phong Sơn nhận phụ trách **Software Verification & Testing cho Luồng 2 – Quản lý thú cưng (Pet Management)** (không phụ trách phát triển toàn bộ backend).
+  - Nhóm biểu quyết phân chia dự án thành 5 luồng chức năng;
+  - HUỲNH NGUYỄN ANH KIỆT nhận phụ trách **Software Verification & Testing cho Luồng 1 - Tài khoản và phân quyền** (không phụ trách phát triển toàn bộ backend).
+  -  Dương Như Phong Sơn nhận phụ trách **Software Verification & Testing cho Luồng 2 – Quản lý thú cưng (Pet Management)** (không phụ trách phát triển toàn bộ backend).
   - Đọc hiểu [SRS_PetCare.md](../../SRS_PetCare.md), [SAD_PetCare.md](../../SAD_PetCare.md), [WBS_PetCare.md](../../WBS_PetCare.md) và đối chiếu mã nguồn [app.py](../../../app.py) cùng các template liên quan ([pets.html](../../../templates/pets.html), [pet_form.html](../../../templates/pet_form.html), [vaccinations.html](../../../templates/vaccinations.html)).
   - Rà soát SRS và ghi nhận các điểm lệch thực tế ([SRS-review.md](SRS-review.md)), lập Requirement Traceability Matrix ([traceability-matrix.md](traceability-matrix.md)).
   - Thiết kế 25 Test Case (`TC-PET-01`..`TC-PET-24` và `TC-E2E-01`) tại [pet-management/test-cases.md](test-cases.md) và hoàn thiện bộ Test Case kèm kết quả thực tế tại [test-cases/pet-management.md](../test-cases/pet-management.md).
