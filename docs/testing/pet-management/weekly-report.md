@@ -1,3 +1,12 @@
+# BÁO CÁO TUẦN (WEEKLY REPORT) – LUỒNG 1: TÀI KHOẢN VÀ PHÂN QUYỀN
+
+> **Dự án:** KCPM – PetCare (Hệ thống quản lý trung tâm thú y) 
+> **Thành viên:** HUỲNH NGUYỄN ANH KIỆT
+> **Vai trò:** Software Verification & Testing – Luồng 1 : TÀI KHOẢN VÀ PHÂN QUYỀN
+> **Ngày báo cáo:** /1/2027
+---
+
+
 # BÁO CÁO TUẦN (WEEKLY REPORT) – LUỒNG 2: PET MANAGEMENT
 
 > **Dự án:** KCPM – PetCare (Hệ thống quản lý trung tâm thú y)  
