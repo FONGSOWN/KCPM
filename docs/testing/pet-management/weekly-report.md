@@ -6,7 +6,7 @@
 > 
 > **Vai trò:** Software Verification & Testing – Luồng 1 : TÀI KHOẢN VÀ PHÂN QUYỀN
 > 
-> **Ngày báo cáo:** /1/2027
+> **Ngày báo cáo:** 1/1/2027
 ---
 
 
